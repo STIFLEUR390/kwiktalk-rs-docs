@@ -1,0 +1,79 @@
+---
+title: Troubleshooting
+description: Common problems and fixes by area.
+---
+
+![Status page](/kwiktalk/clients/16-status.png)
+
+## Sign-in
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| "Email not verified" | Link not clicked | Resend from `/verify-email` |
+| 2FA requested without a code | Owner/admin without TOTP | Use the app's code; otherwise reset via an admin |
+| TOTP code refused | Clock drift | Sync the phone's time |
+| 403 on a page | Insufficient role | Ask an owner/admin or check the role |
+
+## WhatsApp
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| Endless QR code | Session not started | **Start** then **Refresh** |
+| `restricted` | Report | Pause campaigns, check contacts, wait |
+| Sending refused | Anti-ban window/cap | Check the workspace time and `/billing` |
+| Number missing | Session mounted elsewhere | Release the session on the other node |
+
+## Contacts
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| Phone refused | Fewer than 8 or more than 15 digits | Fix the international format |
+| Duplicate | Same number in the workspace | The existing contact is updated |
+| Import skipped | Malformed CSV or invalid number | Check the columns and the counted rows |
+| Contact missing from campaigns | Opt-out, block or missing consent | Check the Consent column |
+
+## Templates
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| Template in `draft` | Validation error | Fix the listed errors |
+| Deletion refused | Template used by a campaign | Cancel/archive the campaign concerned |
+| Variables not replaced | Missing mapping | Fill in `1=name` |
+| Media refused | Type without URL or the reverse | Provide both |
+
+## Campaigns
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| Launch button does nothing | Pre-flight error | Read the red items |
+| 0 recipients | Empty or filtered audience | Check group/step and consent |
+| Slow sending | Anti-ban delays | Normal; wait or shrink the audience |
+| Insufficient credits | Message balance | Buy credits |
+| Campaign stuck | Circuit breaker/window | Wait for it to resume or check the number |
+
+## Chatbot / Flows / AI
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| Feature greyed out | Plan without the feature | Upgrade to the Growth plan or request a flag |
+| No reply | Inactive rule / cooldown / cap | Check status, priority and limits |
+| Flow stuck | Node without a next step or a loop | Add `End` or `Hand off` |
+| AI with no reply | Agent disabled or AI credits exhausted | Enable the agent, top up the credits |
+
+## Billing
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| Pending payment | Manual payment | Waiting for super-admin approval |
+| Plan unchanged | Insufficient role | Use owner/admin/billing |
+| Different price displayed | Price driven by the admin | Check `/pricing` |
+
+## Support
+
+Check `/status` for database, queue and number health. Contact support with:
+
+- workspace;
+- page and action;
+- approximate time;
+- exact error message;
+- campaign/conversation ID if applicable.

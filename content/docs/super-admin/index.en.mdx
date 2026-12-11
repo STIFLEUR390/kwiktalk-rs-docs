@@ -1,0 +1,66 @@
+---
+title: Super-admin console
+description: Administer the platform, its tenants and its operations.
+---
+
+The `/admin` console is reserved for super-admin accounts. A workspace owner or admin who tries to access it receives a 403 error.
+
+![Super-admin console](/kwiktalk/admin/01-admin-overview.png)
+
+## Prerequisites
+
+- Account with `users.is_super_admin = true`.
+- 2FA enabled (TOTP).
+- Current workspace selected.
+
+## Overview
+
+| Page | Purpose |
+|---|---|
+| `/admin` | Console: metrics, workspaces, users, payments, credits, jobs, incidents, prices, audit |
+| `/status` | Public status: database, queue, numbers, incidents |
+| `/workspaces` | Customer view of workspaces |
+| `/billing` | Billing for a workspace |
+
+## Typical flow
+
+1. Create or promote a super-admin account.
+2. Create the workspace and attach members.
+3. Set the plan, flags and price.
+4. Approve manual payments.
+5. Adjust credits with a reason.
+6. Track incidents and the `/status` page.
+7. Replay failed jobs.
+8. Check the audit log and impersonations.
+
+## Guides
+
+<Cards>
+  <Card href="/en/docs/super-admin/acces-admin" title="Super-admin access">
+    Super-admin, 2FA and guardrails.
+  </Card>
+  <Card href="/en/docs/super-admin/workspaces" title="Workspaces">
+    Plan, flags, suspension and members of a tenant.
+  </Card>
+  <Card href="/en/docs/super-admin/utilisateurs" title="Users">
+    Create, edit, suspend, promote and impersonate.
+  </Card>
+  <Card href="/en/docs/super-admin/plans-et-prix" title="Plans and prices">
+    Prices in cents and impact on `/pricing`.
+  </Card>
+  <Card href="/en/docs/super-admin/paiements-et-credits" title="Payments and credits">
+    Manual payments and adjustments.
+  </Card>
+  <Card href="/en/docs/super-admin/incidents-et-statut" title="Incidents and status">
+    Open, resolve and publish on the status page.
+  </Card>
+  <Card href="/en/docs/super-admin/jobs-et-replay" title="Jobs and replay">
+    Failed jobs, replay and precautions.
+  </Card>
+  <Card href="/en/docs/super-admin/audit-et-impersonation" title="Audit and impersonation">
+    Log, impersonation and banner.
+  </Card>
+  <Card href="/en/docs/super-admin/runbook" title="Runbook">
+    Daily checklist and incident procedures.
+  </Card>
+</Cards>

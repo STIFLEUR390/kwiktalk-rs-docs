@@ -1,0 +1,39 @@
+---
+title: Role matrix
+description: Compared permissions for workspace roles and super-admin.
+---
+
+## Workspace roles
+
+| Role | Inbox | Contacts | Campaigns | Templates | Chatbot / Flows / AI | Numbers | Members | Billing | API |
+|---|---|---|---|---|---|---|---|---|---|
+| `owner` | Write | Write | Write | Write | Write | Write | Write | Write | Write |
+| `admin` | Write | Write | Write | Write | Write | Write | Write | Write | Write |
+| `agent` | Write | Write | Write | Write | Write | Read | Read | No | No |
+| `viewer` | Read | Read | Read | Read | Read | Read | Read | No | No |
+| `billing` | No | No | No | No | No | Read | Read | Write | No |
+
+<Callout>
+  The role is checked on every action server-side. A page can be visible without the action being allowed.
+</Callout>
+
+## Super-admin
+
+An `is_super_admin` account overrides workspace roles and reaches `/admin` on every tenant. See the [super-admin console](/en/docs/super-admin).
+
+## Details by role
+
+- [Getting started](/en/docs/demarrage) — account, 2FA and dashboard, all roles.
+- [Agent](/en/docs/agent) — day-to-day operations.
+- [Owner and admin](/en/docs/administration) — workspace, numbers and API.
+- [Billing and owner](/en/docs/facturation) — plan, credits and invoices.
+- [Viewer](/en/docs/viewer) — read only.
+- [Super-admin](/en/docs/super-admin) — platform administration.
+
+## Rules
+
+1. A workspace must keep at least one `owner`.
+2. Owner invitations are refused: transfer ownership first.
+3. At least one backup owner.
+4. Minimal roles: `agent` by default, `viewer` for observers.
+5. Remove a member immediately when they leave the organization.

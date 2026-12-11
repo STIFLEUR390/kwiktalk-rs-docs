@@ -1,0 +1,79 @@
+---
+title: Contacts and consent
+description: Contact CRUD, consent, CSV import, opt-out and blocking.
+---
+
+![Contact management, import and search](/kwiktalk/clients/03-contacts.png)
+
+Page: `/contacts`
+
+Contacts are isolated per workspace. Each contact has a `wa_id` in the format `<number>@c.us`.
+
+## CRUD
+
+| Action | Where | Detail |
+|---|---|---|
+| Create | **New contact** | Phone required, name, email, source and consent proof |
+| Read | Table + search | The 200 most recent contacts; search on name, phone, email |
+| Edit | **Edit** in the Actions column | Opens the pre-filled form, then **Save contact** |
+| Delete | **Delete** in the Actions column | Confirmation required, permanent deletion |
+| Import | **Import CSV** | Creates or updates by phone |
+| Export | **Export CSV** | Exports every contact in the workspace |
+
+## Validation
+
+| Field | Rule |
+|---|---|
+| `phone` | Required, 8 to 15 digits after normalization, international formats accepted |
+| `name` | Optional, ≤ 120 characters |
+| `email` | Optional, valid email, ≤ 255 characters |
+| `consent_source` | Optional, ≤ 120 characters (website, form, import…) |
+| `consent_proof` | Optional, ≤ 2,000 characters (URL, screenshot, ID…) |
+| `consent` | Checkbox; records the consent date |
+
+The phone is normalized: `+237 6 92 79 87 76` becomes `237692798776`, then `237692798776@c.us`. A duplicate phone in the same workspace updates the existing contact.
+
+## Consent, opt-out and blocking
+
+- **Consent recorded**: the consent date is set if the checkbox is ticked.
+- **Opt-out**: the contact must no longer receive campaigns.
+- **Block**: stricter block; the application refuses sends.
+
+Both buttons are toggles: clicking again reverts the state.
+
+> A campaign must only target contacts with consent. The application enforces opt-out and blocking, but compliance (proof, retention, register) remains your responsibility.
+
+## CSV import
+
+Recognized columns:
+
+```csv
+phone,name,email,consent_source,consent_proof
+237692798776,Aplix,ops@example.com,site,https://example.com/consent
+```
+
+- The first line can be a header or directly data.
+- Without a header, the order is: phone, name, email, source, proof.
+- Invalid numbers are ignored and counted as "skipped".
+- Existing phones are updated without overwriting fields already filled in.
+- The plan's contact quota is checked before the import.
+
+The result shows: created, updated, skipped.
+
+## CSV export
+
+`/contacts/export` produces a file with:
+
+`phone,name,email,consent_source,consent_at,opted_out,blocked`
+
+## Deletion and retention
+
+Deletion is immediate and irreversible on the KwikTalk side. It also removes, by cascade, group links, related conversations and messages, custom field values and campaign recipient rows. Export the contact before deleting if the history must be kept.
+
+## Best practices
+
+1. Import a consent proof for every contact.
+2. Test a small batch before a campaign.
+3. Handle opt-out requests immediately.
+4. Never import a purchased or scraped directory.
+5. Watch the contact quota in `/billing`.

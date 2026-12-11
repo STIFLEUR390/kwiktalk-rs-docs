@@ -1,0 +1,51 @@
+---
+title: Failed jobs and replay
+description: Read, fix and replay failed jobs.
+---
+
+![Failed jobs](/kwiktalk/admin/07-jobs.png)
+
+**Failed jobs** section of `/admin`
+
+## Reading the jobs
+
+The list shows the identifier, the queue and the error. The **Queue depth** and **Failed jobs** metrics are at the top of the page.
+
+## Replaying a job
+
+1. Identify the likely cause in the error message.
+2. Fix the cause (config, data, gateway, credits…).
+3. Click **Replay**.
+4. The job is reinserted into `jobs` and removed from `failed_jobs`.
+5. The action is audited (`queue.replay`).
+
+A worker must be running on the relevant queue:
+
+```bash
+queue:work
+queue:work --queue=campaigns
+```
+
+## Precautions
+
+- Replaying a non-idempotent job can duplicate a send.
+- Make sure the cause is fixed before replaying.
+- A campaign job can consume credits.
+- Do not replay in bulk without analysis.
+
+## Diagnostics
+
+| Error | Lead |
+|---|---|
+| HTTP timeout | Gateway unavailable or slow |
+| 401/403 OpenWA | Invalid API key or session |
+| Insufficient credits | Workspace wallet |
+| Blocked contact | Consent or opt-out |
+| Serialization | Incompatible payload after deployment |
+
+## Best practices
+
+1. Fix first, replay afterwards.
+2. Watch the queue after a replay.
+3. Document bulk replays.
+4. Prefer a small test batch.

@@ -1,0 +1,46 @@
+---
+title: Incidents and status page
+description: Open, track and resolve an incident, status page.
+---
+
+![Incidents](/kwiktalk/admin/06-incidents.png)
+
+**Incidents** section of `/admin` and public page `/status`
+
+## Opening an incident
+
+1. Enter a clear title (≤ 160 characters).
+2. Describe what is happening (≤ 4,000 characters).
+3. Choose the severity: `minor`, `major`, `critical`.
+4. Click **Open incident**.
+
+The incident is public on `/status` for as long as it is open.
+
+## Resolving
+
+Click **Resolve** on the incident row. It disappears from the list of open incidents.
+
+## Status page
+
+`/status` shows:
+
+- database state;
+- queue depth and failed jobs;
+- connected numbers;
+- open incidents.
+
+## Severities
+
+| Severity | Usage |
+|---|---|
+| `minor` | Limited degradation, workaround available |
+| `major` | Major function unavailable |
+| `critical` | General outage or data loss |
+
+## Best practices
+
+1. One incident = one title and one impact.
+2. Update the incident as the situation evolves.
+3. Resolve only once the service is restored.
+4. Do not expose personal data in the public text.
+5. Check `/status` after resolving.

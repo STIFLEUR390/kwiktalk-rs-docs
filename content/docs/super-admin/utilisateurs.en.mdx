@@ -1,0 +1,75 @@
+---
+title: Users
+description: Create, edit, suspend, promote and impersonate an account.
+---
+
+![Users and impersonation](/kwiktalk/admin/03-users.png)
+
+**Users** section of `/admin`
+
+## CRUD and actions
+
+| Action | Where | Detail |
+|---|---|---|
+| Create | **New user** | Name, email, temporary password, optional super-admin |
+| Read | **Users** list | Name, email, super-admin, suspension |
+| Edit | **Edit user** | User id + name + email |
+| Suspend / unsuspend | **Suspend/Unsuspend** | Sets or clears `suspended_at` |
+| Grant/revoke super-admin | **Make super / Revoke super** | `is_super_admin` flag |
+| Impersonate | **Impersonate** | Opens a session as the user |
+| Add to a workspace | **Add to workspace** | Workspace id + email + role |
+| Delete | Not available | Suspend instead |
+
+## Creating a user
+
+- `name` required, ≤ 255 characters.
+- `email` required, valid, unique, lowercased.
+- Password: the application's complexity rules.
+- The account is created with a verified email.
+- `super_admin` grants access to `/admin`.
+
+Send the temporary password over a secure channel and require a change.
+
+## Editing a user
+
+The **Edit user** form expects the ID, name and email. An email already used by another account is rejected. The action is audited.
+
+## Suspending
+
+A suspended user can no longer sign in. A super-admin cannot suspend themselves.
+
+## Super-admin
+
+- The flag can be granted to or removed from any other user.
+- A super-admin cannot remove their own flag (prevents lockout).
+- A super-admin has access to every function in `/admin`.
+
+## Impersonation
+
+1. Click **Impersonate**.
+2. A global banner indicates you are acting as the user.
+3. Browse the application to reproduce a problem.
+4. Click **Stop impersonation** to return to your account.
+
+Impersonation:
+
+- keeps the original actor in the session (`impersonator_id`);
+- is refused if the actor is no longer a super-admin;
+- writes an audit entry on start and on stop.
+
+Never use impersonation to modify a customer's data without their consent.
+
+## Adding a member to a workspace
+
+- The email must match an existing account.
+- The role is validated.
+- Duplicates are avoided.
+- The plan's agent quota may block the addition.
+
+## Best practices
+
+1. One account per person.
+2. Suspend rather than delete.
+3. Check the audit log after an impersonation.
+4. Remove the super-admin flag when someone leaves.
+5. Do not create a super-admin for day-to-day use.

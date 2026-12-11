@@ -1,0 +1,26 @@
+---
+title: Viewer role
+description: Read-only access to workspace data.
+---
+
+The `viewer` role lets someone browse a workspace without modifying its data. It is meant for observers: management, audit, level-2 support.
+
+## Available pages
+
+| Page | Access |
+|---|---|
+| [Dashboard](/en/docs/demarrage/tableau-de-bord) | Metrics, charts and exports |
+| [Inbox](/en/docs/agent/inbox) | Read conversations |
+| [Contacts](/en/docs/agent/contacts) | Browse contacts |
+
+<Callout type="warn">
+  The role is enforced server-side. A rejected write action returns an error even if the button is visible in the interface.
+</Callout>
+
+## Best practices
+
+1. Use `viewer` by default for anyone who does not need to act.
+2. Move to `agent`, `admin` or `owner` only for an explicit need.
+3. Remove the member as soon as access is no longer needed.
+
+See the [role matrix](/en/docs/reference) to compare permissions.

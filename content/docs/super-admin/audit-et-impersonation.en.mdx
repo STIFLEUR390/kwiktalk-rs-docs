@@ -1,0 +1,63 @@
+---
+title: Audit and impersonation
+description: Audit log, impersonation and traceability.
+---
+
+![Audit log](/kwiktalk/admin/08-audit.png)
+
+## Audit log
+
+The **Audit log** section of `/admin` lists the latest actions with:
+
+- action (`workspace.plan`, `user.create`, `credits.adjust`, `payment.approve`, `queue.replay`, `incident.open`…);
+- target type and identifier;
+- date.
+
+Entries are written by `src/audit.rs` and kept in the database.
+
+### Consulting
+
+1. Open `/admin`.
+2. Scroll down to **Audit log**.
+3. Cross-check with the action in question.
+
+There is no advanced filtering screen; query the `audit_logs` table for fine-grained searches.
+
+## Impersonation
+
+1. From **Users**, click **Impersonate**.
+2. A global banner appears.
+3. Every action is performed as the target user.
+4. Click **Stop impersonation** to return.
+
+Guarantees:
+
+- the original actor stays in the session (`impersonator_id`);
+- stopping is refused if the actor is no longer a super-admin;
+- start and stop are audited (`user.impersonate`, `user.impersonate_stop`).
+
+## Rules
+
+1. Never modify a customer's data without consent.
+2. Do not use impersonation to bypass a role.
+3. Stop impersonation as soon as the diagnosis is done.
+4. Check the audit log after an intervention.
+5. Do not share screenshots containing personal data.
+
+## Audited actions
+
+| Action | Trigger |
+|---|---|
+| `workspace.plan` | Plan change |
+| `workspace.suspend` / `unsuspend` | Suspension |
+| `workspace.flags` | Flags |
+| `user.create` / `update` | User management |
+| `user.suspend` / `unsuspend` | User suspension |
+| `user.super` | Super-admin flag |
+| `user.impersonate` / `impersonate_stop` | Impersonation |
+| `payment.approve` | Manual payment |
+| `credits.adjust` | Credit adjustment |
+| `plan.price` | Plan prices |
+| `queue.replay` | Job replay |
+| `incident.open` / `resolve` | Incidents |
+| `workspace.member` | Member addition |

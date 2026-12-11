@@ -1,0 +1,111 @@
+---
+title: Campaigns
+description: Create, pre-check, test, launch and track a campaign.
+---
+
+![New campaign and list](/kwiktalk/clients/07-campaigns.png)
+
+![Pre-flight, test and launch](/kwiktalk/clients/07-campaign-show.png)
+
+Pages: `/campaigns` and `/campaigns/{id}`
+
+A campaign sends a template to an opt-in audience, with randomized delays and anti-ban safeguards. It consumes credits that are reserved, then captured on send.
+
+## Creating a campaign (draft)
+
+1. Open `/campaigns`.
+2. Fill in **Campaign name** (required, ≤ 120 characters).
+3. Pick an approved **Template**.
+4. Pick a connected **WhatsApp number**.
+5. Pick the audience:
+   - **All contacts (with consent)**;
+   - **Contact group** (select the group);
+   - **Pipeline stage** (select the stage);
+   - **Manual contact IDs** (comma-separated list).
+6. Set **Minimum delay seconds** and **Maximum delay seconds** (1 to 3,600).
+7. Click **Create draft**.
+
+The campaign is created as `draft`. It sends nothing until it is launched or scheduled.
+
+## Lifecycle
+
+| Status | Meaning |
+|---|---|
+| `draft` | Created, not launched |
+| `scheduled` | Launched at a future time |
+| `running` | Sending in progress |
+| `paused` | Suspended |
+| `completed` | All recipients processed |
+| `cancelled` | Cancelled, reserved credits refunded |
+| `failed` | Blocking error |
+
+## Pre-flight
+
+The campaign page shows a pre-flight check before launch:
+
+- template approved;
+- number connected;
+- audience not empty and consenting;
+- credits available;
+- anti-ban window and caps;
+- overlap with another campaign.
+
+Fix the red items before launching.
+
+## Testing
+
+The **Test** form sends the template to 1 to 3 numbers, without consuming the audience. Useful to check rendering and variables.
+
+## Launching
+
+- **Launch** starts sending immediately.
+- **Schedule** plans within 1 to 720 hours.
+- **Pause** suspends sending.
+- **Resume** resumes it.
+- **Cancel** cancels and refunds the reserved credits that were not consumed.
+- **Follow-up** creates a follow-up campaign scheduled in 24 hours.
+
+Sends go through the `campaigns` queue. A `queue:work --queue=campaigns` worker must be running.
+
+## Credits
+
+1. Credits are reserved on launch.
+2. Each sent message captures one credit.
+3. Unconsumed credits are released at the end or on cancellation.
+
+Balance and reservations are visible in `/billing`.
+
+## Report
+
+**Report** exports a CSV:
+
+`phone,name,status,provider_message_id,error,sent_at`
+
+The per-recipient statuses help identify failures and invalid numbers.
+
+## Anti-ban
+
+Sends respect:
+
+- the workspace `08:00–20:00` window;
+- the number's warm-up;
+- the daily/hourly/new-conversation caps;
+- the circuit breaker on failures;
+- randomized delays between messages.
+
+A campaign can be paused automatically or refused at launch.
+
+## Limits
+
+- Editing a campaign: not offered in the interface; create a new campaign if the audience or the template changes.
+- Deleting a campaign: not offered; **Cancel** keeps the history and refunds the remainder.
+- Required plan: the Campaigns feature must be active (Business/Growth or admin flag).
+- Opted-out, blocked or non-consenting contacts are excluded.
+
+## Best practices
+
+1. Import and verify consent first.
+2. Send a test to an internal number.
+3. Start with a small audience.
+4. Launch in the morning within the allowed window.
+5. Watch the failure report and pause at the first signal.

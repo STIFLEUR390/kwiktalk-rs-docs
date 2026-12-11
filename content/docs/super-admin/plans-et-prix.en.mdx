@@ -1,0 +1,48 @@
+---
+title: Plans and prices
+description: Prices in cents and impact on the public pricing page.
+---
+
+![Plan prices](/kwiktalk/admin/04-plans-prices.png)
+
+**Plan prices** section of `/admin`
+
+## Changing a price
+
+1. Locate the plan (Starter, Solo, Business, Growth).
+2. Change the value in **cents / month**.
+3. Leave the field: saving is automatic (`POST /admin/plans`).
+4. Check `/pricing` and `/billing`.
+
+Example: `1900` = €19.00.
+
+## Impact
+
+- The price is stored in `plan_settings`.
+- The public `/pricing` page reads this price.
+- The customer `/billing` page shows the plan price.
+- The admin panel does not change plan quotas, only the price.
+
+## Limits and rules
+
+- Price ≥ 0.
+- An unknown slug is rejected.
+- The action is audited (`plan.price`).
+
+## Best practices
+
+1. Announce price changes before applying them.
+2. Check the public rendering after a change.
+3. Do not enter a price in euros in a field that expects cents.
+4. Document the date and reason for the change.
+
+## Plans
+
+| Slug | Label | Usage |
+|---|---|---|
+| `starter` | Starter | Free, discovery |
+| `solo` | Solo | Small team |
+| `business` | Business | Campaigns and API |
+| `growth` | Growth | Chatbot, flows, AI, integrations |
+
+Quotas are defined in `src/billing.rs`. They are not editable from `/admin`; a super-admin can set a one-off override from `/billing` (overrides section).

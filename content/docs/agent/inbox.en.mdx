@@ -1,0 +1,86 @@
+---
+title: Shared inbox
+description: Conversations, assignment, notes, quick replies and handoff.
+---
+
+![Conversation list](/kwiktalk/clients/05-inbox.png)
+
+![Conversation, assignment and quick replies](/kwiktalk/clients/05-conversation.png)
+
+Pages: `/inbox` and `/inbox/{id}`
+
+The inbox centralizes the workspace's WhatsApp conversations. Each conversation is linked to a contact, a number and optionally an agent or a team.
+
+## Conversation list
+
+Available filters:
+
+- search by name, phone or email;
+- status: `open`, `pending`, `resolved`, `snoozed`;
+- assignment: all, unassigned, one agent, one team;
+- unread;
+- archived.
+
+Each row shows the contact, a preview of the last message and the status.
+
+## Conversation
+
+### Sending a message
+
+1. Open the conversation.
+2. Type the text in **Write a reply…**.
+3. Click **Send**.
+
+Sending goes through the anti-ban layer: time window, caps, quarantine. An opted-out or blocked contact is refused with an explicit error. Manual replies stay allowed during a gateway quarantine, but not during a circuit-breaker pause.
+
+The backend also accepts media (image, video, document, audio), locations, reactions and quotes through the API; the inbox interface favors text.
+
+### Status
+
+Changing the status (`open`, `pending`, `resolved`, `snoozed`) adds an event to the timeline. A chatbot handoff automatically switches to `pending`.
+
+### Assignment
+
+- **Unassigned**
+- **`user:{id}`**: a workspace member
+- **`team:{id}`**: a pipeline team
+
+Assignment writes an event to the timeline.
+
+### Internal notes
+
+The **Internal note** form adds a note visible only to the team. Notes are not sent to WhatsApp.
+
+### Archive / unarchive
+
+The **Archive** button toggles `archived_at`. An archived conversation remains accessible by enabling the **Archived** filter.
+
+### Snooze
+
+Sets the conversation to the `snoozed` status for 1 to 168 hours. It reappears when the delay expires.
+
+### Quick replies
+
+- Create: **Shortcut** (e.g. `pricing`) + text with the variables `{{name}}`, `{{phone}}`, `{{agent}}`.
+- Use: the quick reply button in the conversation.
+- Delete: **✕** next to the quick reply.
+
+Shortcuts are unique per workspace. The text is inserted into the reply field, then sent.
+
+### Timeline
+
+The timeline groups incoming/outgoing messages, status changes, assignments, notes and system events.
+
+## Roles
+
+- `agent`: read, reply, assign, note, archive.
+- `viewer`: read-only.
+- `owner` / `admin`: everything, plus configuration.
+
+## Best practices
+
+1. Reply within the workspace window to respect the anti-ban layer.
+2. Use notes for internal context.
+3. Archive conversations that are handled.
+4. Snooze rather than leaving a conversation open without follow-up.
+5. Check the message quota in `/billing`.

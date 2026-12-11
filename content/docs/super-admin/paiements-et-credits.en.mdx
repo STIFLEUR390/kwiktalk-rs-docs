@@ -1,0 +1,53 @@
+---
+title: Payments and credits
+description: Manual payments, credits and adjustments with a reason.
+---
+
+![Payments and credits](/kwiktalk/admin/05-credits.png)
+
+**Pending payments** and **Adjust credits** sections of `/admin`
+
+## Manual payments
+
+1. The customer creates a manual payment from `/billing`.
+2. It appears in **Pending payments** with reference, amount and credits.
+3. Click **Approve**.
+4. The credits are added to the matching wallet.
+5. The action is audited (`payment.approve`).
+
+Only `manual` payments can be approved here. For other providers, the payment webhook is authoritative.
+
+## Adjusting credits
+
+1. Fill in the **Workspace id**.
+2. Choose the bucket: messages, AI or checks.
+3. Enter a positive amount (credit) or negative amount (debit).
+4. Fill in a mandatory reason (≤ 255 characters).
+5. Click **Apply adjustment**.
+
+The operation writes a credit transaction and an audit entry (`credits.adjust`).
+
+## Checks
+
+- The workspace exists.
+- The amount is non-zero.
+- The reason is provided.
+- The balance does not become inconsistent.
+
+## Best practices
+
+1. One adjustment = one clear reason (goodwill gesture, incident, correction).
+2. Never adjust without a request or justification.
+3. Check the balance in the customer's `/billing`.
+4. Prefer an approved payment over a free adjustment.
+5. Track any exceptional operation outside the audit log.
+
+## Coupons and overrides
+
+From `/billing` (super-admin):
+
+- **Coupons**: percentage or fixed amount, usage limit, expiration.
+- **Overrides**: force a plan quota for a workspace.
+- **Adjustments**: justified credit movement.
+
+These actions are reserved for super-admins.

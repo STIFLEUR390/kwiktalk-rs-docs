@@ -1,0 +1,68 @@
+---
+title: Flows
+description: Multi-step scenarios on a canvas and durable execution.
+---
+
+![Flow Builder](/kwiktalk/clients/09-flows.png)
+
+Page: `/flows` — Growth plan (or admin flag)
+
+The Flow Builder lets you build multi-step scenarios on a canvas. Runs are persisted and delays resume through the `default` queue.
+
+## CRUD
+
+| Action | Where | Detail |
+|---|---|---|
+| Create | **New flow name** + **Create** | Creates an empty flow with an `End` node |
+| Read | **Flow** selector | List of the workspace's flows |
+| Edit | Canvas + right panel | Add/remove nodes, edit their data |
+| Save | **Save flow** | Saves the name, priority, active state and the graph |
+| Enable / disable | **Active** checkbox | An inactive flow does not trigger |
+| Delete | **Delete** | Deletes the flow and its graph |
+
+## Flow settings
+
+| Setting | Detail |
+|---|---|
+| Name | The flow's label |
+| Priority | Number; flows are evaluated by priority |
+| Active | Whether triggering is allowed |
+
+## Available nodes
+
+| Node | Role |
+|---|---|
+| **Message** | Sends a text |
+| **Media** | Sends an image, video or document with a caption |
+| **Tag** | Adds a tag to the contact (contact group) |
+| **Condition** | Compares a variable and routes the path |
+| **Collect** | Asks a question and stores the answer in a variable |
+| **Options** | Offers numbered choices |
+| **Delay** | Waits for a duration, then resumes through the queue |
+| **Hand off** | Hands the conversation to a human (`pending`) |
+| **AI agent** | Calls the enabled AI agent (RAG, vision, tools) |
+| **End** | Ends the flow |
+
+## Building a flow
+
+1. Create or select a flow.
+2. Add nodes with the toolbar.
+3. Connect the nodes.
+4. Click a node to edit its content on the right.
+5. Set the priority and tick **Active**.
+6. Click **Save flow**.
+
+## Execution and log
+
+- Every run creates a `chatbot_flow_runs` row.
+- Every executed node creates a `chatbot_flow_run_steps` row.
+- Delays are resumed automatically by the queue.
+- A handoff or an end closes the run.
+
+## Best practices
+
+1. Always finish with `End` or `Hand off`.
+2. Avoid loops without an exit condition.
+3. Test the flow on an internal number.
+4. Keep messages short.
+5. An active flow can intercept messages before the rule-based chatbot: check the priorities.

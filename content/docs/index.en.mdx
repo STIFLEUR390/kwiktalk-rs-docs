@@ -1,0 +1,49 @@
+---
+title: KwikTalk Documentation
+description: KwikTalk user guide, organized by user role.
+---
+
+KwikTalk is a multi-workspace WhatsApp platform: numbers, contacts, shared inbox, campaigns, chatbot, flows and AI agent.
+
+The documentation is split by role. Each section only covers the pages and actions available to that role; controls are enforced server-side, not just in the interface.
+
+## Pick your section
+
+<Cards>
+  <Card href="/en/docs/demarrage" title="Getting started">
+    Create an account, enable 2FA and read the dashboard. Applies to every role.
+  </Card>
+  <Card href="/en/docs/agent" title="Agent">
+    Inbox, contacts, groups, pipeline, templates, campaigns, chatbot, flows and AI agent.
+  </Card>
+  <Card href="/en/docs/administration" title="Owner and admin">
+    WhatsApp numbers, members and roles, API keys and webhooks.
+  </Card>
+  <Card href="/en/docs/facturation" title="Billing and owner">
+    Plan, quotas, message and AI credits, payments and invoices.
+  </Card>
+  <Card href="/en/docs/viewer" title="Viewer">
+    Read-only access to workspace data.
+  </Card>
+  <Card href="/en/docs/super-admin" title="Super-admin">
+    `/admin` console: tenants, users, pricing, incidents, jobs and audit.
+  </Card>
+  <Card href="/en/docs/reference" title="Reference">
+    Role matrix, troubleshooting and public pages.
+  </Card>
+</Cards>
+
+## Roles at a glance
+
+| Role | Scope | Can |
+|---|---|---|
+| `owner` | Workspace | Everything, including billing, members, plans and deletion |
+| `admin` | Workspace | Operational management, members, billing and settings |
+| `agent` | Workspace | Inbox, contacts, campaigns, chatbot and flows |
+| `viewer` | Workspace | Read-only |
+| `billing` | Workspace | Billing, payments and credits |
+| `super-admin` | Platform | `/admin` console, all workspaces |
+
+<Callout type="info">
+  An account can be a member of several workspaces with a different role in each. The current workspace is stored in the session.
+</Callout>

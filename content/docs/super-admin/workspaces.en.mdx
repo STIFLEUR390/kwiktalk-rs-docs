@@ -1,0 +1,66 @@
+---
+title: Workspaces and tenants
+description: Plan, flags, suspension and members of a tenant.
+---
+
+![Workspaces and flags](/kwiktalk/admin/02-workspaces.png)
+
+**Workspaces** section of `/admin`
+
+## CRUD and actions
+
+| Action | Where | Detail |
+|---|---|---|
+| Read | Table + search | Search by name or slug |
+| Change the plan | **Plan** selector | Applies Starter/Solo/Business/Growth immediately |
+| Enable/disable a flag | **Flags** checkboxes | Campaigns, API, Webhooks, Chatbot, Integrations, Priority support |
+| Suspend / unsuspend | **Suspend/Unsuspend** link | Sets or clears `suspended_at` |
+| Add a member | **Add to workspace** | Workspace id + email + role |
+| Delete a workspace | Not available | No delete button; suspend instead |
+
+## Metrics displayed
+
+- workspaces;
+- users;
+- numbers;
+- messages;
+- suspended workspaces;
+- queue depth;
+- failed jobs;
+- pending webhooks;
+- open incidents;
+- connected numbers.
+
+## Flags
+
+Flags override the plan:
+
+- `campaigns`
+- `api`
+- `webhooks`
+- `chatbot`
+- `integrations`
+- `priority_support`
+
+A `true` flag enables the feature even on a lower plan; `false` disables it even on a higher plan. Only allowed flags are accepted.
+
+## Suspending a workspace
+
+Suspending blocks the tenant's application usage without deleting its data. Useful for non-payment, abuse or a security incident.
+
+1. Click **Suspend**.
+2. Make sure the customer is informed.
+3. Re-enable with **Unsuspend** once resolved.
+
+Record the reason in the audit log or in an incident.
+
+## Changing plan
+
+The change is immediate and written to the audit log. Check quotas and credits afterwards.
+
+## Best practices
+
+1. Prefer a temporary flag over a plan change for a test.
+2. Document every suspension.
+3. Check the member count before suspending.
+4. Do not change a customer's plan mid-campaign without warning them.

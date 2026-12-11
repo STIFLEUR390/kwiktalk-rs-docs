@@ -1,0 +1,77 @@
+---
+title: Chatbot
+description: Automatic reply rules and handoff to a human.
+---
+
+![Chatbot rules](/kwiktalk/clients/08-chatbot.png)
+
+Page: `/chatbot` — Growth plan (or admin flag)
+
+The chatbot replies automatically based on rules. It runs in the durable flows engine: every reply is logged.
+
+## CRUD
+
+| Action | Where | Detail |
+|---|---|---|
+| Create | **New rule** | Name, trigger, keywords, number, reply |
+| Read | **Rules** table | Sorted by priority, then by id |
+| Enable / disable | Status button | An inactive rule no longer triggers |
+| Delete | Row button | Permanent deletion |
+| Edit | Not available | Delete then recreate the rule |
+
+## Fields
+
+| Field | Rule |
+|---|---|
+| `name` | Required, ≤ 120 characters |
+| `trigger` | `keyword`, `new_contact`, `out_of_hours`, `always` |
+| `match_mode` | `contains` or `exact` (keywords) |
+| `keywords` | ≤ 500 characters, comma-separated |
+| `response` | Required, ≤ 2,000 characters |
+| `whatsapp_number_id` | All numbers or a specific number |
+| `handoff` | Switches the conversation to `pending` after the reply |
+| `priority` | Integer; lower runs first |
+| `cooldown_minutes` | Minimum delay between two triggers |
+| `daily_cap` | Cap per conversation and per day (`0` = unlimited) |
+
+## Triggers
+
+| Trigger | When |
+|---|---|
+| `keyword` | The message contains (or equals) a keyword |
+| `new_contact` | First message from a contact |
+| `out_of_hours` | Outside the workspace `08:00–20:00` window |
+| `always` | Every incoming message |
+
+## Priority and limits
+
+- Rules are evaluated by ascending priority.
+- A rule in cooldown or at its daily cap is skipped.
+- A rule can be limited to one number.
+- Handoff writes an event and changes the conversation status.
+
+## Execution
+
+Replies are queued on the `default` queue. A worker must be running:
+
+```bash
+queue:work
+```
+
+Triggers and errors are visible in the `chatbot_rule_runs` table (internal log).
+
+## Example
+
+| Name | Trigger | Keywords | Reply |
+|---|---|---|---|
+| Pricing | keyword | price, pricing, how much | "Our pricing is here: https://example.com/pricing" |
+| Welcome | new_contact | — | "Hello! How can we help you?" |
+| Closed | out_of_hours | — | "We are closed. We will reply tomorrow at 8am." |
+
+## Best practices
+
+1. One rule = one goal.
+2. Always offer a way out to a human.
+3. Test with an internal number.
+4. Watch cooldowns to avoid loops.
+5. Check the Growth plan or ask the admin for a flag.

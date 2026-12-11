@@ -1,0 +1,90 @@
+---
+title: Message templates
+description: Reusable messages, versions, validation and preview.
+---
+
+![New template and list](/kwiktalk/clients/06-templates.png)
+
+![Template page, preview and versions](/kwiktalk/clients/06-template-show.png)
+
+Pages: `/templates` and `/templates/{id}`
+
+A template is a reusable message (marketing, utility, authentication) with variables, optional media and validation. Every change creates a new version; the history is kept.
+
+## CRUD
+
+| Action | Where | Detail |
+|---|---|---|
+| Create | **New template** | Creates version 1 |
+| Read | List + template page | List sorted by last modification |
+| Edit | Template page, **Edit (creates a new version)** | Creates a new version, does not destroy the old one |
+| Restore | Template page, history | An older version is copied as a new version |
+| Delete | Template page, **Delete** | Refused if the template is used by a campaign |
+
+## Fields
+
+| Field | Rule |
+|---|---|
+| `name` | Required, ≤ 120 characters, unique per workspace |
+| `category` | Required, ≤ 60 characters (`marketing`, `utility`, `authentication`…) |
+| `language` | Required, ≤ 8 characters (`fr`, `en`…) |
+| `body` | Required, ≤ 4,096 characters |
+| `header` | Optional, ≤ 1,024 characters |
+| `footer` | Optional, ≤ 1,024 characters |
+| `media_type` | Optional: `image`, `video`, `document`… |
+| `media_url` | Required if a media type is provided |
+| `variables` | `1=name` mapping, one per line |
+
+## Automatic validation
+
+Errors block validation and leave the template in `draft`:
+
+- empty body;
+- body > 4,096 characters;
+- header or footer > 1,024 characters;
+- more than 20 variables;
+- media type without URL, or URL without type;
+- numeric and named variables mixed (warning).
+
+Warnings are added for:
+
+- missing STOP / unsubscribe mention on a marketing template;
+- more than three links;
+- body shorter than 20 characters;
+- numeric and named variables mixed.
+
+The heuristic score (0 to 100) rewards variables, the STOP mention, a length between 20 and 600 characters and media; it penalizes excessive links.
+
+A valid template moves to `approved`. The AI score is indicative.
+
+## Variables
+
+Two styles are accepted:
+
+- numeric: `Hello {{1}}, your order is ready.`
+- named: `Hello {{name}}, your order is ready.`
+
+The `variables` mapping feeds the preview and the send. Do not mix both styles in the same template.
+
+## Preview
+
+The template page shows a WhatsApp-style preview. Select a real contact to fill in the variables; the preview uses their name and phone.
+
+## Versions
+
+- Every save increments `current_version`.
+- The history lists version, date, score and author.
+- **Restore** copies an older version into a new version.
+- Deleting the template also deletes its history, only if it is not used by any campaign.
+
+## Using a template in a campaign
+
+The template must be `approved` and attached to the workspace. The campaign freezes the current version at the time it is created.
+
+## Best practices
+
+1. Write short, clear, with a single action.
+2. Always include a way to unsubscribe for marketing.
+3. Test with a real contact before a campaign.
+4. Do not edit a template used by a running campaign: create a new version or a new template.
+5. Check the score and warnings before approval.

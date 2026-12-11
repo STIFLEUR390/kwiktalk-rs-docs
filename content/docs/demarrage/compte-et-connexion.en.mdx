@@ -1,0 +1,96 @@
+---
+title: Getting started and onboarding
+description: Create an account, verify your email, sign in and complete onboarding.
+---
+
+![Workspace onboarding](/kwiktalk/clients/01-onboarding.png)
+
+## 1. Create an account
+
+1. Open `/register`.
+2. Fill in name, email and password.
+3. Submit: a verification email is sent (Mailpit locally, configured transport in production).
+4. Click the verification link or request a new email from `/verify-email`.
+
+An unverified account cannot use the application.
+
+## 2. Sign in
+
+1. Open `/login`.
+2. Enter email and password.
+3. If 2FA is enabled, enter the 6-digit code on `/two-factor/challenge`.
+
+After signing in, the application opens the current workspace, or `/workspaces` if no workspace is selected.
+
+## 3. Enable 2FA (owner and admin)
+
+2FA is mandatory for the `owner` and `admin` roles on first sign-in.
+
+1. The `/two-factor/setup` page shows a secret and an `otpauth://` URL.
+2. Add the secret to an authenticator app (Google Authenticator, Aegis, 1Password…).
+3. Enter the 6-digit code and click **Enable**.
+4. The code is verified, then the secret is encrypted in the database.
+
+Tips:
+
+- Store the secret in a vault.
+- Never share a TOTP code.
+- If it is lost, a super-admin can reset the account (see `admin/03-utilisateurs.md`).
+
+## 4. Accept the Baileys terms
+
+After 2FA, the `/terms/baileys` page reminds you that:
+
+- V1 uses OpenWA/Baileys, an unofficial connection;
+- a number can be restricted or banned by WhatsApp;
+- anti-ban measures (sending window, quotas, warm-up) reduce the risk but do not remove it;
+- the user must respect contact consent and applicable regulations.
+
+Check both boxes, then **Accept and continue**.
+
+## 5. Onboarding
+
+The `/onboarding` page lists the setup steps. Each step can be marked as done; remaining steps are surfaced on the dashboard.
+
+Typical steps:
+
+1. Workspace created.
+2. Baileys terms accepted.
+3. WhatsApp number connected.
+4. First contact imported.
+5. First template created.
+6. First campaign or first chatbot rule.
+
+Onboarding links lead straight to the relevant pages.
+
+## 6. Choose or create a workspace
+
+- `/workspaces` lists the workspaces you are a member of.
+- **Create** creates a new workspace; you become its owner.
+- Clicking a workspace selects it and opens its onboarding.
+- The current workspace is stored in the session; it can be changed at any time.
+
+## 7. Roles
+
+| Role | Scope |
+|---|---|
+| `owner` | Full control, billing, members, settings |
+| `admin` | Operational management, members, settings, billing |
+| `agent` | Inbox, contacts, campaigns, chatbot, flows |
+| `viewer` | Read-only |
+| `billing` | Billing and credits |
+
+A workspace must keep at least one owner. Invitations with the owner role are rejected: ownership must be transferred first.
+
+## 8. Dashboard
+
+`/dashboard` shows workspace metrics, activity charts, the latest conversations and CSV exports, tailored to your role (owner, admin, agent, viewer, billing).
+
+Onboarding stays reachable from the dashboard and the `/onboarding` page.
+
+## 9. Checks after the first sign-in
+
+- The workspace name is shown in the header.
+- The timezone is correct (`/workspaces`, defaults to `Africa/Douala`).
+- The plan and quotas are visible in `/billing`.
+- A WhatsApp number is connected before any campaign.

@@ -1,0 +1,39 @@
+---
+title: Super-admin access
+description: Create a super-admin, enable 2FA and respect the guardrails.
+---
+
+![Super-admin console](/kwiktalk/admin/01-admin-overview.png)
+
+## Defining a super-admin
+
+Two methods:
+
+1. **Console**: `laravel user:create <email> --password <password> --name <name> --workspace <name> [--super-admin]`.
+2. **Database**: `UPDATE users SET is_super_admin = true WHERE email = '...';` (troubleshooting only).
+
+The `is_super_admin` flag is separate from workspace roles (`owner/admin/agent/viewer/billing`). A super-admin can be an `agent` in a workspace: admin access does not depend on the workspace role.
+
+## Signing in
+
+1. `/login` with email + password.
+2. TOTP code.
+3. `/admin`.
+
+The check is done server-side (`require_super`) on every action. Hiding a button is not enough.
+
+## Guardrails
+
+- 2FA is mandatory for owner/admin; a super-admin must enable it too.
+- A super-admin cannot suspend themselves.
+- A super-admin cannot remove their own flag.
+- Impersonation is traced and reversible.
+- All sensitive actions write to `audit_logs`.
+
+## Best practices
+
+1. One or two super-admins at most.
+2. Use a vault for TOTP codes.
+3. Never use a shared account.
+4. Check the audit log after an operation.
+5. Remove the flag immediately when an administrator leaves.

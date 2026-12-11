@@ -1,0 +1,77 @@
+---
+title: Operations runbook
+description: Daily checklist and incident procedures.
+---
+
+![Public status page](/kwiktalk/admin/09-status.png)
+
+## Daily
+
+1. Open `/status`: database, queue, failed jobs, connected numbers, incidents.
+2. Open `/admin`: metrics, pending payments, failed jobs.
+3. Check open incidents.
+4. Check quarantined numbers.
+5. Monitor queue depth.
+
+## Weekly
+
+1. Review suspended workspaces.
+2. Check for negative or inconsistent credits.
+3. Check plan prices on `/pricing`.
+4. Review super-admin accounts.
+5. Check WhatsApp session backups.
+
+## Monthly
+
+1. Review plans and quotas.
+2. Clean up expired invitations.
+3. Check cookies and the privacy policy.
+4. Review API access and dead webhooks.
+5. Test a backup restore.
+
+## Incident: WhatsApp gateway unavailable
+
+1. Check `/status` and the logs.
+2. Post a `major` incident on `/status`.
+3. Pause running campaigns.
+4. Check the `OPENWA_API_KEY` and the session.
+5. Replay jobs once service is restored.
+
+## Incident: queue stuck
+
+1. Check `queue:work`.
+2. Inspect the failed jobs.
+3. Fix the cause.
+4. Replay in small batches.
+5. Monitor depth.
+
+## Incident: secret leak
+
+1. Revoke the key or password.
+2. Rotate the secret.
+3. Check the audit log and sessions.
+4. Notify affected customers if necessary.
+
+## Suspending a tenant
+
+1. Warn the customer.
+2. Suspend via `/admin`.
+3. Record the reason.
+4. Re-enable after resolution.
+
+## Deployment checks
+
+- Migrations applied.
+- Workers started (`default`, `campaigns`).
+- Scheduler active (`campaigns:dispatch-due`, `whatsapp:health`).
+- `OPENWA_BASE_URL` and webhook reachable.
+- Mail configured.
+- `/status` green.
+- `/pricing` and `/` render correctly.
+
+## Useful contacts
+
+- Product documentation: `docs/`
+- API contract: `docs/openapi.yaml`
+- Deployment: `docs/deploy.md`
+- OpenWA: `docs/openwa/`

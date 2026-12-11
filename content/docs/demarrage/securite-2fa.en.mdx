@@ -1,0 +1,55 @@
+---
+title: Security and 2FA
+description: Authentication, TOTP 2FA, sessions and best practices.
+---
+
+![Sign-in](/kwiktalk/clients/15-login.png)
+
+![Account creation](/kwiktalk/clients/15-register.png)
+
+## Authentication
+
+- Email + password.
+- Verified email required.
+- TOTP 2FA required for `owner` and `admin`.
+- Session stored in the database; `HttpOnly` cookie.
+- CSRF protection on forms.
+
+## Enable 2FA
+
+1. `/two-factor/setup`.
+2. Scan the secret or enter the `otpauth://` URL.
+3. Enter a 6-digit code.
+4. Confirm.
+
+The secret is encrypted with the application key before storage.
+
+## Sign in with 2FA
+
+1. Email + password.
+2. `/two-factor/challenge`.
+3. 6-digit TOTP code.
+4. Redirect to the requested page.
+
+Attempts are rate-limited (5 per minute per account and IP).
+
+## Sessions
+
+- Sign out via **Sign out**.
+- If in doubt, change the password and revoke sessions.
+- Impersonation by a super-admin is logged and shows a global banner; it can be stopped at any time.
+
+## Sensitive data
+
+- Never share an API key, a TOTP secret or a WhatsApp session.
+- API keys are shown only once.
+- Environment secrets (`.env`) must not be committed.
+- Consent proofs may contain personal data: restrict access.
+
+## Best practices
+
+1. A vault for secrets and backup codes.
+2. 2FA on every owner/admin account.
+3. API keys per integration, with expiry.
+4. Check the audit log after any sensitive operation.
+5. Remove access for former members.

@@ -1,0 +1,70 @@
+---
+title: WhatsApp numbers
+description: QR connection, session import, refresh and disconnect.
+---
+
+![WhatsApp number list](/kwiktalk/clients/02-whatsapp.png)
+
+Page: `/whatsapp`
+
+A WhatsApp number maps to a single OpenWA session. Golden rule: **one number = one session = one writer**. Never mount the same session on two nodes.
+
+## CRUD
+
+| Action | Where | Detail |
+|---|---|---|
+| Create | **Connect a number** | Label required (≤ 80 characters), phone optional (≤ 32 characters) |
+| Read | List at the top of the page | Status, warm-up tier, daily counters |
+| Import | **Use an existing OpenWA session** | Existing session/device ID (≤ 120 characters), optional label |
+| Refresh | Button on the detail page | Resyncs status and QR |
+| Start | Button on the detail page | Starts the session if it is stopped |
+| Pairing code | Button on the detail page | QR alternative, phone required |
+| Disconnect | Button on the detail page | Closes the WhatsApp session |
+| Delete | Button on the detail page | Deletes the local number and its session |
+
+## Connect a number with a QR code
+
+1. Click **Create session** with a label.
+2. Open the number's detail page.
+3. Scan the QR code with WhatsApp (Linked devices).
+4. Wait for the `CONNECTED` status.
+5. Send a test message from the inbox.
+
+If the QR code expires, click **Refresh**.
+
+## Import an existing session
+
+Useful for migrating from OpenWA without rescanning:
+
+1. Enter the OpenWA session/device ID.
+2. Click **Attach**.
+3. Check the status and quotas.
+
+## Anti-ban and health
+
+A number moves through warm-up tiers. Sending is limited by:
+
+- daily and hourly caps;
+- new-conversation cap;
+- sending window `08:00–20:00` in the workspace time zone;
+- 15-minute circuit breaker on a spike of failures;
+- automatic stop when the failure rate exceeds the threshold.
+
+`whatsapp:health` runs every minute to refresh status, quarantine restrictions and reconnect within a bounded limit.
+
+## Number quotas
+
+The number of numbers depends on the plan: Starter 1, Solo 2, Business 5, Growth 20. Going over blocks creation.
+
+## Deletion
+
+Deletion is permanent on the KwikTalk side. It does not automatically delete data on the gateway side if the session still exists there; revoke it in the OpenWA admin as well.
+
+## Troubleshooting
+
+| Symptom | Probable cause | Fix |
+|---|---|---|
+| QR code never ends | Session not started | Click **Start** then **Refresh** |
+| `restricted` status | WhatsApp report | Pause campaigns, check contacts, wait for the restriction to lift |
+| Sending refused | Time window or cap | Check `/billing` and the workspace time zone |
+| Number not found after import | Session already mounted elsewhere | Release the session on the other node |

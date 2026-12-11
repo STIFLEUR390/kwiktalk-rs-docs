@@ -1,0 +1,62 @@
+---
+title: AI agent
+description: AI agent, RAG knowledge base and CRM tools.
+---
+
+![AI agent and knowledge base](/kwiktalk/clients/10-ai.png)
+
+Page: `/ai` — Growth plan (or admin flag)
+
+The AI agent answers conversations from a system prompt and a knowledge base (RAG). It can use CRM tools and act as an `AI agent` node inside a flow.
+
+## Configuring the agent
+
+| Field | Detail |
+|---|---|
+| **Model** | OpenRouter model used (e.g. `qwen/qwen3.7-flash`) |
+| **Enable AI replies** | Enables or disables AI replies |
+| **System prompt** | Instructions, tone, language, limits |
+| **Temperature** | Creativity (0 = factual, 1 = varied) |
+| **Max tokens** | Maximum reply length |
+
+Click **Save agent** after editing.
+
+## Knowledge base
+
+Each document has a title and citable content.
+
+- **Add document** creates the document.
+- **Delete** removes the document.
+- Embeddings use `qwen/qwen3-embedding-8b`.
+- If pgvector is available, a `vector(4096)` column is used; otherwise it falls back to JSONB and then lexical search.
+
+Example documents: pricing, opening hours, return policy, product FAQ, escalation procedure.
+
+## Agent tools
+
+| Tool | Effect |
+|---|---|
+| `handoff_to_human` | Switches the conversation to `pending` |
+| `add_tag` | Adds a tag to the contact |
+| `add_note` | Adds an internal note |
+
+## Models and costs
+
+- Generation: `qwen/qwen3.7-flash` (reasoning disabled by default).
+- Embeddings: `qwen/qwen3-embedding-8b`.
+- Audio transcription: `qwen/qwen3-asr-0.6b`.
+- Vision: images sent as data URIs.
+
+Every call consumes AI credits. The balance is visible in `/billing`.
+
+## Using it in a flow
+
+Add an **AI agent** node and connect it to the path. The node uses the workspace's enabled agent and passes the recent history and the relevant documents.
+
+## Best practices
+
+1. Write a prompt that forbids inventing facts.
+2. Provide an explicit human escalation path.
+3. Document pricing and terms in the knowledge base.
+4. Update the knowledge base on every product change.
+5. Watch AI credits and replies in the timeline.

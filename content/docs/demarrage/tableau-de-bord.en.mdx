@@ -1,0 +1,100 @@
+---
+title: Dashboard
+description: Metrics, charts, imports and exports tailored to each role.
+---
+
+Page: `/dashboard`
+
+The dashboard is the home page after signing in. It adapts metrics, charts and tables to the user's role in the workspace.
+
+![Dashboard](/kwiktalk/clients/18-dashboard.png)
+
+## What the page contains
+
+### Metrics
+
+All roles see:
+
+- workspace contacts;
+- active conversations;
+- inbound and outbound messages over the last 7 days;
+- unread messages (or assigned conversations for an agent).
+
+The `owner`, `admin` and `billing` roles also see:
+
+- active campaigns and total campaigns;
+- templates;
+- message credits;
+- AI credits.
+
+### Charts
+
+| Chart | Reading |
+|---|---|
+| 7-day activity | Inbound (green) and outbound (black) messages per day |
+| Conversation status | open / pending / resolved / snoozed breakdown |
+| Pipeline | Conversations per funnel stage |
+| Campaigns | Breakdown by status (draft, scheduled, running…) |
+
+Charts are rendered in SVG/CSS, with no external dependency.
+
+### Tables
+
+- **Latest conversations**: contact, status, preview, assignment, unread, date. Each row opens the inbox.
+- **Team workload** (`owner`/`admin`): conversations assigned per agent.
+- **Recent campaigns** (`owner`/`admin`): status, recipients, sends, failures.
+- **Plan usage** (`billing` or `owner`): used / limit per quota.
+
+## Import
+
+The **Import contacts** block accepts a CSV:
+
+```csv
+phone,name,email,consent_source,consent_proof
+237692798776,Aplix,ops@example.com,site,https://example.com/consent
+```
+
+- Existing numbers are updated.
+- Invalid numbers are ignored.
+- The plan's contact quota is checked.
+- The result is shown as a confirmation message.
+
+For a more detailed import, use `/contacts`.
+
+## Export
+
+- **Dashboard report (CSV)**: `/dashboard/export` — metrics, daily activity, statuses and pipeline.
+- **Contacts (CSV)**: `/contacts/export` — full address book with consent, opt-out and blocking.
+
+Exports are scoped to the current workspace.
+
+## Roles
+
+| Role | Access |
+|---|---|
+| `owner` | All metrics, team workload, campaigns, billing, import/export |
+| `admin` | Same as owner (except reserved billing actions) |
+| `agent` | Personal view: assigned conversations, unread, import/export |
+| `viewer` | Read-only, metrics and export |
+| `billing` | Credits, usage, plan, export |
+
+A user without a workspace is redirected to `/workspaces`.
+
+![Agent view of the dashboard](/kwiktalk/clients/18-dashboard-agent.png)
+
+## Best practices
+
+1. Check unread messages and team workload every morning.
+2. Check credits before launching a campaign.
+3. Export the CSV report for weekly tracking.
+4. Import contacts with their consent source.
+5. Use `/onboarding` for the setup steps.
+
+## Troubleshooting
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| Redirect to `/workspaces` | No workspace selected | Select a workspace |
+| Empty charts | No data in the period | Check messages and conversations |
+| Import does nothing | Invalid CSV or numbers | Check the columns and the result |
+| Credits at 0 | Balance exhausted | Buy credits in `/billing` |

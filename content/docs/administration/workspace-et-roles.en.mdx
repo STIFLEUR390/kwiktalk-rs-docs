@@ -1,0 +1,62 @@
+---
+title: Workspace, roles and members
+description: Members, invitations, roles and the workspace time zone.
+---
+
+![Workspaces and time zone](/kwiktalk/clients/14-workspaces.png)
+
+Page: `/workspaces` and `/workspaces/{id}/members`
+
+## Workspace
+
+A workspace isolates one organization's data: contacts, conversations, numbers, campaigns, templates, credits, members.
+
+| Action | Where | Detail |
+|---|---|---|
+| Create | `/workspaces` → **New workspace** | Name required; you become owner |
+| List | `/workspaces` | Workspaces you are a member of |
+| Select | Click a workspace | Sets the current workspace |
+| Time zone | `/workspaces` → **Save timezone** | IANA name, e.g. `Africa/Douala`; drives the anti-ban window |
+
+The current workspace is stored in the session. Switching workspaces reloads onboarding and data.
+
+## Members
+
+| Action | Where | Detail |
+|---|---|---|
+| Invite | `/workspaces/{id}/members` → **Invite** | Email + role; an invitation link is generated |
+| Accept | `/invitations/{workspace}/{token}` | The link must match the signed-in account's email |
+| Change role | Members → role selector | Owner/admin only |
+| Remove | Members → remove button | Owner/admin only |
+| Revoke an invitation | Members → invitations | Deletes the unused link |
+
+A workspace must keep at least one owner: the last owner cannot be demoted.
+
+Owner invitations are refused: transfer ownership first.
+
+## Roles
+
+| Role | Can |
+|---|---|
+| `owner` | Everything, including billing, members, plans and deletion |
+| `admin` | Operational management, members, billing, settings |
+| `agent` | Inbox, contacts, campaigns, chatbot, flows |
+| `viewer` | Read only |
+| `billing` | Billing, payments, credits |
+
+The role is checked on every action server-side, not only in the interface.
+
+## Invitations
+
+- The link contains a random token hashed in the database.
+- It expires.
+- It can only be used by the invited email.
+- The invitation URL is shown after creation; copy it and send it over a secure channel.
+
+## Best practices
+
+1. At least one backup owner.
+2. Minimal roles: `agent` by default, `viewer` for observers.
+3. Remove a member immediately when they leave the organization.
+4. Check the time zone before launching campaigns.
+5. Audit members regularly.

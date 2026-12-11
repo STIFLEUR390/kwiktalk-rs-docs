@@ -1,0 +1,47 @@
+---
+title: Contact groups
+description: Create contact lists and use them as audiences.
+---
+
+![Contact groups](/kwiktalk/clients/04-groups.png)
+
+Page: `/contacts`, **Groups** card
+
+A group is a named list of contacts, used as a campaign audience. Groups are isolated per workspace.
+
+## CRUD
+
+| Action | Where | Detail |
+|---|---|---|
+| Create | **VIP** field + **Create** | Name required, ≤ 80 characters |
+| Read | List under the form | Every group in the workspace, sorted by name |
+| Rename | Pre-filled field + Enter or blur | Saves the new name immediately |
+| Delete | **Delete** next to the group | Confirmation required, contact-group links are removed |
+| Add a contact | **Contact…** + **Group…** + **Add to group** | Adds the contact to the group, without duplicates |
+
+## Using a group in a campaign
+
+In `/campaigns`, pick the **Contact group** audience, then select the group. The campaign only targets contacts with consent who have not opted out.
+
+## Validation and limits
+
+- The name is required and limited to 80 characters.
+- The name is not unique: two groups can share the same name, which is not recommended.
+- Adding the same contact to the same group twice does not create a duplicate.
+- The plan's contact quota applies to contacts, not to the number of groups.
+
+## Use cases
+
+| Group | Usage |
+|---|---|
+| `Clients VIP` | Early offers, priority support |
+| `Opt-in site` | Contacts from the website form |
+| `Relances panier` | Abandoned cart, with marketing consent |
+| `Agences` | B2B communication |
+
+## Best practices
+
+1. Name groups by purpose and by source.
+2. Check the group before every campaign.
+3. Remove opt-out contacts at the contact level; the application already filters.
+4. Delete obsolete groups to avoid targeting mistakes.

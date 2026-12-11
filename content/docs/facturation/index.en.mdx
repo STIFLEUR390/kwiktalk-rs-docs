@@ -1,0 +1,70 @@
+---
+title: Billing and credits
+description: Plan, quotas, message and AI credits, payments and invoices.
+---
+
+![Billing and credits](/kwiktalk/clients/13-billing.png)
+
+Page: `/billing`
+
+Billing covers the plan, quotas, message/AI credits, payments, invoices and coupons.
+
+## Plan and quotas
+
+- **Current plan**: effective plan (trial or subscription).
+- **Trial active until**: trial end date.
+- **Credit price**: unit price of a message credit.
+
+Tracked quotas: messages, number checks, numbers, agents, contacts, campaigns, AI credits.
+
+Changing plan:
+
+1. Scroll to the **Plans** section.
+2. Click **Choose plan**.
+3. The change is immediate; quotas are recalculated.
+
+Allowed roles: `owner`, `admin`, `billing`.
+
+## Credits
+
+Each campaign send consumes one message credit. AI consumes AI credits.
+
+| Item | Detail |
+|---|---|
+| **Credit wallets** | Message, check, cloud API, AI balances |
+| **reserved** | Credits reserved by running campaigns |
+| **Usage this month** | Consumption and cap per quota |
+
+Credits are reserved when a campaign starts, then captured on send. Cancelling releases the remainder.
+
+## Buy credits
+
+1. **Buy credits** section.
+2. Choose the number of credits and the payment method.
+3. Submit: a payment is created.
+4. A manual payment must be approved by a super-admin (see `admin/05-paiements-credits.md`).
+
+## Invoices
+
+The **Invoices** section lists invoices. Clicking an invoice opens `/billing/invoices/{id}`.
+
+## Coupons
+
+Reserved for super-admins. A coupon is:
+
+- `percent`: percentage (1 to 100);
+- `fixed`: fixed amount in cents;
+- optionally limited by a number of uses and an expiry date.
+
+An already used code is rejected. Apply the coupon at payment time.
+
+## Alerts
+
+Usage alerts (messages, AI credits…) can be configured. They warn before a quota is exceeded.
+
+## Best practices
+
+1. Watch reserved credits before launching several campaigns.
+2. Buy credits before a large campaign.
+3. Check the invoice and the payment method.
+4. Verify plan pricing on `/pricing`: it is driven by the admin.

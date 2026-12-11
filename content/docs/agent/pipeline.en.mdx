@@ -1,0 +1,56 @@
+---
+title: Pipeline and custom fields
+description: Stages, teams and conversation custom fields.
+---
+
+![Pipeline and custom fields](/kwiktalk/clients/11-pipeline.png)
+
+Page: `/pipeline`
+
+The pipeline tracks conversations by stage (New, Contacted, Qualified, Won, Lost). It also serves as a per-stage campaign audience.
+
+## Stages
+
+| Action | Where | Detail |
+|---|---|---|
+| Create | **New stage** | Name (required) + color |
+| Read | Pipeline columns | Conversations by stage |
+| Move a conversation | **Move…** on the card | Changes `pipeline_stage_id` |
+| Edit / delete | Not available in the interface | Stages are stable for the history |
+
+## Teams
+
+| Action | Where | Detail |
+|---|---|---|
+| Create | **Teams** | Team name |
+| Add a member | **Team member** | Team + agent |
+| Delete / rename | Not available in the interface | Manage members in the admin if needed |
+
+Teams are used for conversation assignment (`team:{id}`).
+
+## Custom fields
+
+| Action | Where | Detail |
+|---|---|---|
+| Create | **Custom field** | Name, key, type |
+| Read | Field list | Name + type |
+| Set a value | **Set a custom field value** | Contact + field + value |
+| Edit / delete | Not available in the interface | The key and type are stable |
+
+Available types: `text`, `number`, `date`, `bool`, `select`, with comma-separated options for `select`.
+
+## Typical flow
+
+1. Create the stages that match the sales process.
+2. Create the teams (Support, Sales, Accounts).
+3. Add agents to the teams.
+4. Create the useful fields (budget, company size, source).
+5. Move conversations along as the exchange progresses.
+6. Fill in the fields before a campaign targeted by stage.
+
+## Best practices
+
+1. Few stages, clear and stable.
+2. One stage = one sales action.
+3. Use fields to segment without cluttering groups.
+4. Check the assignment in the inbox.

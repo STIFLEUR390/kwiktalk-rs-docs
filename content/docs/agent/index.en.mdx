@@ -1,0 +1,48 @@
+---
+title: Agent role
+description: Handle conversations, contacts, campaigns and WhatsApp automations.
+---
+
+The `agent` role covers the day-to-day operational work of the workspace: answering in the inbox, keeping contacts up to date, running campaigns and automating replies.
+
+Workspace configuration, numbers, API keys and billing stay with the `owner` and `admin` roles.
+
+<Cards>
+  <Card href="/en/docs/agent/contacts" title="Contacts and consent">
+    CRUD, phone validation, CSV import, opt-out and blocking.
+  </Card>
+  <Card href="/en/docs/agent/groupes-contacts" title="Contact groups">
+    Named lists used as campaign audiences.
+  </Card>
+  <Card href="/en/docs/agent/inbox" title="Shared inbox">
+    Conversations, assignment, notes, quick replies and handoff.
+  </Card>
+  <Card href="/en/docs/agent/pipeline" title="Pipeline">
+    Stages, teams and custom fields.
+  </Card>
+  <Card href="/en/docs/agent/templates" title="Templates">
+    Reusable messages, versions, validation and preview.
+  </Card>
+  <Card href="/en/docs/agent/campagnes" title="Campaigns">
+    Pre-flight, test, launch, pause and report.
+  </Card>
+  <Card href="/en/docs/agent/chatbot" title="Chatbot">
+    Automatic reply rules and handoff.
+  </Card>
+  <Card href="/en/docs/agent/flows" title="Flows">
+    Multi-step scenarios on a canvas.
+  </Card>
+  <Card href="/en/docs/agent/agent-ia" title="AI agent">
+    System prompt, RAG knowledge base and CRM tools.
+  </Card>
+</Cards>
+
+<Callout type="info">
+  Chatbot, Flows and AI agent are limited to the Growth plan, unless a super-admin enables the flag.
+</Callout>
+
+## Reminders
+
+- One WhatsApp number = one session = a single writer.
+- A campaign only goes to contacts with consent and without opt-out.
+- The role is checked on every action server-side.
