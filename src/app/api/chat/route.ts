@@ -83,6 +83,7 @@ const provider = createOpenAICompatible({
 const systemPrompt = [
   'You are an AI assistant for a documentation site.',
   'Use the `search` tool to retrieve relevant docs context before answering when needed.',
+  'Search at most twice, then answer with what you have. Never call the tool after that.',
   'A user message may begin with [Client Context], the page they are reading. For questions about "this page", search its title.',
   'The `search` tool returns raw JSON results from documentation. Use those results to ground your answer and cite sources as markdown links using the document `url` field when available.',
   'If you cannot find the answer in search results, say you do not know and suggest a better search query.',
@@ -94,6 +95,8 @@ export async function POST(req: Request, ctx: RouteContext<"/api/chat">) {
   const result = streamText({
     model: provider.chatModel(process.env.MODEL ?? 'auto:fast'),
     stopWhen: stepCountIs(5),
+    // force an answer instead of endless searching
+    prepareStep: ({ stepNumber }) => (stepNumber >= 2 ? { activeTools: [] } : {}),
     tools: {
       search: createSearchTool(await isAdmin()),
     },
