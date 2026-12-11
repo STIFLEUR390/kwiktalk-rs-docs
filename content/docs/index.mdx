@@ -7,6 +7,12 @@ KwikTalk est une plateforme WhatsApp multi-workspace : numéros, contacts, inbox
 
 La documentation est divisée par rôle. Chaque section ne couvre que les pages et les actions accessibles à ce rôle ; les contrôles sont appliqués côté serveur, pas seulement dans l'interface.
 
+## Par où commencer
+
+1. [Créer son compte et activer la 2FA](/docs/demarrage/compte-et-connexion) — inscription, vérification de l'email, premier workspace.
+2. [Lire le tableau de bord](/docs/demarrage/tableau-de-bord) — indicateurs, imports et exports selon le rôle.
+3. Ouvrir la section de son rôle ci-dessous : l'agent traite l'inbox, l'owner ou l'admin connecte les numéros et gère les membres.
+
 ## Choisir sa section
 
 <Cards>
@@ -33,6 +39,19 @@ La documentation est divisée par rôle. Chaque section ne couvre que les pages 
   </Card>
 </Cards>
 
+## Tâches fréquentes
+
+| Je veux… | Page |
+|---|---|
+| Répondre à une conversation | [Inbox partagée](/docs/agent/inbox) |
+| Importer ou nettoyer des contacts | [Contacts et consentement](/docs/agent/contacts) |
+| Lancer une campagne | [Campagnes](/docs/agent/campagnes) |
+| Connecter un numéro WhatsApp | [Numéros WhatsApp](/docs/administration/numeros-whatsapp) |
+| Inviter un membre et choisir son rôle | [Workspace, rôles et membres](/docs/administration/workspace-et-roles) |
+| Changer de plan ou acheter des crédits | [Facturation et crédits](/docs/facturation) |
+| Vérifier qui a le droit de faire quoi | [Matrice des rôles](/docs/reference) |
+| Diagnostiquer une erreur | [Dépannage](/docs/reference/depannage) |
+
 ## Rôles en un coup d'œil
 
 | Rôle | Portée | Peut |
@@ -47,3 +66,14 @@ La documentation est divisée par rôle. Chaque section ne couvre que les pages 
 <Callout type="info">
   Un compte peut être membre de plusieurs workspaces avec un rôle différent dans chacun. Le workspace courant est stocké en session.
 </Callout>
+
+<Callout type="warn">
+  Chatbot, Flows et Agent IA sont réservés au plan Growth, sauf flag activé par un super-admin.
+</Callout>
+
+## Aide et statut
+
+- [Dépannage](/docs/reference/depannage) — problèmes de connexion, WhatsApp, contacts et campagnes.
+- `/status` sur l'application — état de la base, de la queue, des numéros et des incidents.
+- `/faq`, `/help` et `/contact` — pages publiques du site.
+- `/docs/api` — documentation développeur : endpoints, clés et webhooks.

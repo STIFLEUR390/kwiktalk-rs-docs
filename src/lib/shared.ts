@@ -1,6 +1,3 @@
-import { createGetUrl } from 'fumadocs-core/source';
-import { i18n } from './i18n';
-
 export const appName = 'KwikTalk';
 export const docsRoute = '/docs';
 export const docsImageRoute = '/og/docs';
@@ -11,10 +8,9 @@ export const gitConfig = {
   branch: 'main',
 };
 
-const getImageUrl = createGetUrl(docsImageRoute, i18n);
-
-export function getPageImageUrl(page: { slugs: string[]; locale?: string }) {
+export function getPageImageUrl(page: { slugs: string[] }) {
   const segments = [...page.slugs, 'image.webp'];
 
-  return { segments, url: getImageUrl(segments, page.locale) };
+  // OG images are not localized: one route per page slug.
+  return { segments, url: `${docsImageRoute}/${segments.join('/')}` };
 }

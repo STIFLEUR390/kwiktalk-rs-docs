@@ -7,6 +7,12 @@ KwikTalk is a multi-workspace WhatsApp platform: numbers, contacts, shared inbox
 
 The documentation is split by role. Each section only covers the pages and actions available to that role; controls are enforced server-side, not just in the interface.
 
+## Start here
+
+1. [Create your account and enable 2FA](/en/docs/demarrage/compte-et-connexion) — sign-up, email verification, first workspace.
+2. [Read the dashboard](/en/docs/demarrage/tableau-de-bord) — metrics, imports and exports for your role.
+3. Open your role section below: agents work the inbox, owners and admins connect numbers and manage members.
+
 ## Pick your section
 
 <Cards>
@@ -33,6 +39,19 @@ The documentation is split by role. Each section only covers the pages and actio
   </Card>
 </Cards>
 
+## Common tasks
+
+| I want to… | Page |
+|---|---|
+| Reply to a conversation | [Shared inbox](/en/docs/agent/inbox) |
+| Import or clean up contacts | [Contacts and consent](/en/docs/agent/contacts) |
+| Launch a campaign | [Campaigns](/en/docs/agent/campagnes) |
+| Connect a WhatsApp number | [WhatsApp numbers](/en/docs/administration/numeros-whatsapp) |
+| Invite a member and pick their role | [Workspace, roles and members](/en/docs/administration/workspace-et-roles) |
+| Change plan or buy credits | [Billing and credits](/en/docs/facturation) |
+| Check who is allowed to do what | [Role matrix](/en/docs/reference) |
+| Troubleshoot an error | [Troubleshooting](/en/docs/reference/depannage) |
+
 ## Roles at a glance
 
 | Role | Scope | Can |
@@ -47,3 +66,14 @@ The documentation is split by role. Each section only covers the pages and actio
 <Callout type="info">
   An account can be a member of several workspaces with a different role in each. The current workspace is stored in the session.
 </Callout>
+
+<Callout type="warn">
+  Chatbot, Flows and AI agent require the Growth plan unless a super-admin enables a flag.
+</Callout>
+
+## Help and status
+
+- [Troubleshooting](/en/docs/reference/depannage) — sign-in, WhatsApp, contacts and campaign issues.
+- `/status` on the app — database, queue, numbers and incident state.
+- `/faq`, `/help` and `/contact` — public site pages.
+- `/docs/api` — developer documentation: endpoints, keys and webhooks.
