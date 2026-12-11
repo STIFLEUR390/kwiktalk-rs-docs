@@ -34,6 +34,24 @@ Collections are defined with the [Macro API](https://fumadocs.dev/docs/mdx/macro
 
 Read the [Introduction](https://fumadocs.dev/docs/mdx) for further details.
 
+## Admin-only docs
+
+The `administration` and `super-admin` sections are protected by a login form at `/login`
+(listed in `ADMIN_SECTIONS` in `lib/access.ts`). Everything else stays public.
+
+The gate lives in `proxy.ts`; search, the AI chat tool, `llms.txt`, `llms-full.txt` and the
+sidebar tree are filtered for anonymous visitors as well.
+
+Credentials come from environment variables (see `.env.example`), never from client code:
+
+```bash
+DOCS_ADMIN_EMAIL=admin@kwiktalk.nl
+DOCS_ADMIN_PASSWORD=change-me
+DOCS_AUTH_SECRET=openssl rand -hex 32
+```
+
+The session cookie is an HMAC of the admin email (`lib/auth-token.ts`), `httpOnly`, 8 hours.
+
 ## Learn More
 
 To learn more about Next.js and Fumadocs, take a look at the following

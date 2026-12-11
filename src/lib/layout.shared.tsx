@@ -11,5 +11,6 @@ export function baseOptions(locale: string = i18n.defaultLanguage): BaseLayoutPr
       title: 'KwikTalk',
       url: locale === i18n.defaultLanguage ? '/' : `/${locale}`,
     },
+    links: [{ text: 'Admin', url: '/login' }],
   };
 }

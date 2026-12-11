@@ -1,7 +1,12 @@
+import { filterLlmsText } from '@/lib/access';
+import { isAdmin } from '@/lib/auth';
 import { docsLlms } from '@/lib/source';
 
 export const revalidate = false;
 
 export async function GET() {
-  return (await docsLlms.serve('/llms.txt'))!;
+  const response = (await docsLlms.serve('/llms.txt'))!;
+  if (await isAdmin()) return response;
+
+  return new Response(filterLlmsText(await response.text()), { headers: response.headers });
 }

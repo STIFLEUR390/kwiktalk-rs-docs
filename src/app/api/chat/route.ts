@@ -9,6 +9,8 @@ import {
   type InferToolOutput,
 } from 'ai';
 import { z } from 'zod';
+import { isAdminPath } from '@/lib/access';
+import { isAdmin } from '@/lib/auth';
 import { source } from '@/lib/source';
 import { Document, type DocumentData } from 'flexsearch';
 import type { ChatUIMessage, SearchTool } from '../../../components/ai/search';
@@ -19,9 +21,19 @@ interface CustomDocument extends DocumentData {
   description: string;
   content: string;
 }
-const searchServer = createSearchServer();
+const searchServers = new Map<boolean, Promise<Document<CustomDocument>>>();
 
-async function createSearchServer() {
+/** Anonymous visitors get an index without the admin pages. */
+function getSearchServer(includeAdmin: boolean) {
+  let server = searchServers.get(includeAdmin);
+  if (!server) {
+    server = createSearchServer(includeAdmin);
+    searchServers.set(includeAdmin, server);
+  }
+  return server;
+}
+
+async function createSearchServer(includeAdmin: boolean) {
   const search = new Document<CustomDocument>({
     document: {
       id: 'url',
@@ -31,7 +43,9 @@ async function createSearchServer() {
   });
 
   const docs = await chunkedAll(
-    source.getPages().map(async (page) => {
+    source.getPages()
+      .filter((page) => includeAdmin || !isAdminPath(page.url))
+      .map(async (page) => {
       if (!('getText' in page.data)) return null;
 
       return {
@@ -79,7 +93,7 @@ export async function POST(req: Request, ctx: RouteContext<"/api/chat">) {
     model: openrouter.chat(process.env.OPENROUTER_MODEL ?? 'anthropic/claude-sonnet-5.5'),
     stopWhen: stepCountIs(5),
     tools: {
-      search: searchTool,
+      search: createSearchTool(await isAdmin()),
     },
     instructions: systemPrompt,
     messages: await convertToModelMessages<ChatUIMessage>(reqJson.messages ?? [], {
@@ -99,14 +113,19 @@ export async function POST(req: Request, ctx: RouteContext<"/api/chat">) {
   });
 }
 
-const searchTool = tool({
-  description: 'Search the docs content and return raw JSON results.',
-  inputSchema: z.object({
-    query: z.string(),
-    limit: z.number().int().min(1).max(100).default(10),
-  }),
-  async execute({ query, limit }): Promise<InferToolOutput<SearchTool>> {
-    const search = await searchServer;
-    return await search.searchAsync(query, { limit, merge: true, enrich: true });
-  },
-}) satisfies SearchTool;
+function createSearchTool(includeAdmin: boolean) {
+  return tool({
+    description: 'Search the docs content and return raw JSON results.',
+    inputSchema: z.object({
+      query: z.string(),
+      limit: z.number().int().min(1).max(100).default(10),
+    }),
+    async execute({ query, limit }): Promise<InferToolOutput<SearchTool>> {
+      return await (await getSearchServer(includeAdmin)).searchAsync(query, {
+        limit,
+        merge: true,
+        enrich: true,
+      });
+    },
+  }) satisfies SearchTool;
+}
