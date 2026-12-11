@@ -1,0 +1,39 @@
+---
+title: Matrice des rôles
+description: Permissions comparées des rôles workspace et super-admin.
+---
+
+## Rôles workspace
+
+| Rôle | Inbox | Contacts | Campagnes | Templates | Chatbot / Flows / IA | Numéros | Membres | Facturation | API |
+|---|---|---|---|---|---|---|---|---|---|
+| `owner` | Écriture | Écriture | Écriture | Écriture | Écriture | Écriture | Écriture | Écriture | Écriture |
+| `admin` | Écriture | Écriture | Écriture | Écriture | Écriture | Écriture | Écriture | Écriture | Écriture |
+| `agent` | Écriture | Écriture | Écriture | Écriture | Écriture | Lecture | Lecture | Non | Non |
+| `viewer` | Lecture | Lecture | Lecture | Lecture | Lecture | Lecture | Lecture | Non | Non |
+| `billing` | Non | Non | Non | Non | Non | Lecture | Lecture | Écriture | Non |
+
+<Callout>
+  Le rôle est vérifié à chaque action côté serveur. Une page peut être visible sans que l'action soit autorisée.
+</Callout>
+
+## Super-admin
+
+Un compte `is_super_admin` dépasse les rôles workspace et accède à `/admin` sur tous les tenants. Voir la [console super-admin](/docs/super-admin).
+
+## Détails par rôle
+
+- [Démarrage](/docs/demarrage) — compte, 2FA et tableau de bord, tous rôles.
+- [Agent](/docs/agent) — opérations quotidiennes.
+- [Owner et admin](/docs/administration) — workspace, numéros et API.
+- [Billing et owner](/docs/facturation) — plan, crédits et factures.
+- [Viewer](/docs/viewer) — lecture seule.
+- [Super-admin](/docs/super-admin) — administration de la plateforme.
+
+## Règles
+
+1. Un workspace doit garder au moins un `owner`.
+2. Les invitations owner sont refusées : transférer d'abord la propriété.
+3. Un owner de secours minimum.
+4. Rôles minimaux : `agent` par défaut, `viewer` pour les observateurs.
+5. Retirer immédiatement un membre qui quitte l'organisation.

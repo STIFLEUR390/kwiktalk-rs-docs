@@ -1,0 +1,63 @@
+---
+title: Audit et impersonation
+description: Journal d'audit, impersonation et traçabilité.
+---
+
+![Journal d’audit](/kwiktalk/admin/08-audit.png)
+
+## Journal d'audit
+
+La section **Audit log** de `/admin` liste les dernières actions avec :
+
+- action (`workspace.plan`, `user.create`, `credits.adjust`, `payment.approve`, `queue.replay`, `incident.open`…) ;
+- type et identifiant de cible ;
+- date.
+
+Les entrées sont écrites par `src/audit.rs` et conservées en base.
+
+### Consulter
+
+1. Ouvrir `/admin`.
+2. Descendre à **Audit log**.
+3. Recouper avec l'action concernée.
+
+Il n'existe pas d'écran de filtrage avancé ; interroger la table `audit_logs` pour une recherche fine.
+
+## Impersonation
+
+1. Depuis **Users**, cliquer sur **Impersonate**.
+2. Un bandeau global s'affiche.
+3. Toutes les actions sont faites en tant que l'utilisateur cible.
+4. Cliquer sur **Stop impersonation** pour revenir.
+
+Garanties :
+
+- l'acteur d'origine reste en session (`impersonator_id`) ;
+- l'arrêt est refusé si l'acteur n'est plus super-admin ;
+- démarrage et arrêt sont audités (`user.impersonate`, `user.impersonate_stop`).
+
+## Règles
+
+1. Ne jamais modifier les données d'un client sans accord.
+2. Ne pas utiliser l'impersonation pour contourner un rôle.
+3. Arrêter l'impersonation dès le diagnostic terminé.
+4. Vérifier l'audit après une intervention.
+5. Ne pas partager de capture contenant des données personnelles.
+
+## Actions auditées
+
+| Action | Déclencheur |
+|---|---|
+| `workspace.plan` | Changement de plan |
+| `workspace.suspend` / `unsuspend` | Suspension |
+| `workspace.flags` | Flags |
+| `user.create` / `update` | Gestion utilisateur |
+| `user.suspend` / `unsuspend` | Suspension utilisateur |
+| `user.super` | Flag super-admin |
+| `user.impersonate` / `impersonate_stop` | Impersonation |
+| `payment.approve` | Paiement manuel |
+| `credits.adjust` | Ajustement de crédits |
+| `plan.price` | Prix des plans |
+| `queue.replay` | Replay de job |
+| `incident.open` / `resolve` | Incidents |
+| `workspace.member` | Ajout de membre |

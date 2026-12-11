@@ -1,13 +1,49 @@
 ---
-title: Hello World
-description: Your first document
+title: Documentation KwikTalk
+description: Guide d'utilisation de KwikTalk, organisé par rôle utilisateur.
 ---
 
-Welcome to the docs! You can start writing documents in `/content/docs`.
+KwikTalk est une plateforme WhatsApp multi-workspace : numéros, contacts, inbox partagée, campagnes, chatbot, flows et agent IA.
 
-## What is Next?
+La documentation est divisée par rôle. Chaque section ne couvre que les pages et les actions accessibles à ce rôle ; les contrôles sont appliqués côté serveur, pas seulement dans l'interface.
+
+## Choisir sa section
 
 <Cards>
-  <Card title="Learn more about Next.js" href="https://nextjs.org/docs" />
-  <Card title="Learn more about Fumadocs" href="https://fumadocs.dev" />
+  <Card href="/docs/demarrage" title="Démarrage">
+    Créer son compte, activer la 2FA et lire le tableau de bord. Concerne tous les rôles.
+  </Card>
+  <Card href="/docs/agent" title="Agent">
+    Inbox, contacts, groupes, pipeline, templates, campagnes, chatbot, flows et agent IA.
+  </Card>
+  <Card href="/docs/administration" title="Owner et admin">
+    Numéros WhatsApp, membres et rôles, clés API et webhooks.
+  </Card>
+  <Card href="/docs/facturation" title="Billing et owner">
+    Plan, quotas, crédits messages et IA, paiements et factures.
+  </Card>
+  <Card href="/docs/viewer" title="Viewer">
+    Accès en lecture seule aux données du workspace.
+  </Card>
+  <Card href="/docs/super-admin" title="Super-admin">
+    Console `/admin` : tenants, utilisateurs, prix, incidents, jobs et audit.
+  </Card>
+  <Card href="/docs/reference" title="Référence">
+    Matrice des rôles, dépannage et pages publiques.
+  </Card>
 </Cards>
+
+## Rôles en un coup d'œil
+
+| Rôle | Portée | Peut |
+|---|---|---|
+| `owner` | Workspace | Tout, y compris facturation, membres, plans et suppression |
+| `admin` | Workspace | Gestion opérationnelle, membres, facturation et réglages |
+| `agent` | Workspace | Inbox, contacts, campagnes, chatbot et flows |
+| `viewer` | Workspace | Lecture seule |
+| `billing` | Workspace | Facturation, paiements et crédits |
+| `super-admin` | Plateforme | Console `/admin`, tous les workspaces |
+
+<Callout type="info">
+  Un compte peut être membre de plusieurs workspaces avec un rôle différent dans chacun. Le workspace courant est stocké en session.
+</Callout>

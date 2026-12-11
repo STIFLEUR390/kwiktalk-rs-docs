@@ -1,0 +1,75 @@
+---
+title: Utilisateurs
+description: Créer, éditer, suspendre, promouvoir et impersonner un compte.
+---
+
+![Utilisateurs et impersonation](/kwiktalk/admin/03-users.png)
+
+Section **Users** de `/admin`
+
+## CRUD et actions
+
+| Action | Où | Détail |
+|---|---|---|
+| Créer | **New user** | Nom, email, mot de passe temporaire, super-admin optionnel |
+| Lire | Liste **Users** | Nom, email, super-admin, suspension |
+| Modifier | **Edit user** | User id + nom + email |
+| Suspendre / réactiver | **Suspend/Unsuspend** | Pose ou retire `suspended_at` |
+| Donner/retirer super-admin | **Make super / Revoke super** | Flag `is_super_admin` |
+| Impersonner | **Impersonate** | Ouvre une session en tant que l'utilisateur |
+| Ajouter à un workspace | **Add to workspace** | Workspace id + email + rôle |
+| Supprimer | Non disponible | Suspendre à la place |
+
+## Créer un utilisateur
+
+- `name` obligatoire, ≤ 255 caractères.
+- `email` obligatoire, valide, unique, mis en minuscules.
+- Mot de passe : règles de complexité de l'application.
+- Le compte est créé avec email vérifié.
+- `super_admin` donne accès à `/admin`.
+
+Communiquer le mot de passe temporaire par un canal sûr et demander un changement.
+
+## Modifier un utilisateur
+
+Le formulaire **Edit user** attend l'ID, le nom et l'email. Un email déjà utilisé par un autre compte est refusé. L'action est auditée.
+
+## Suspendre
+
+Un utilisateur suspendu ne peut plus se connecter. Un super-admin ne peut pas se suspendre lui-même.
+
+## Super-admin
+
+- Le flag peut être donné ou retiré à tout autre utilisateur.
+- Un super-admin ne peut pas retirer son propre flag (évite le verrouillage).
+- Un super-admin accède à toutes les fonctions de `/admin`.
+
+## Impersonation
+
+1. Cliquer sur **Impersonate**.
+2. Un bandeau global indique que vous agissez en tant que l'utilisateur.
+3. Naviguer dans l'application pour reproduire un problème.
+4. Cliquer sur **Stop impersonation** pour revenir à votre compte.
+
+L'impersonation :
+
+- conserve l'acteur en session (`impersonator_id`) ;
+- est refusée si l'acteur n'est plus super-admin ;
+- écrit une entrée d'audit au démarrage et à l'arrêt.
+
+Ne jamais utiliser l'impersonation pour modifier les données d'un client sans son accord.
+
+## Ajouter un membre à un workspace
+
+- L'email doit correspondre à un compte existant.
+- Le rôle est validé.
+- Le doublon est évité.
+- Le quota d'agents du plan peut bloquer l'ajout.
+
+## Bonnes pratiques
+
+1. Un compte par personne.
+2. Suspendre plutôt que supprimer.
+3. Vérifier l'audit après une impersonation.
+4. Retirer le flag super-admin au départ.
+5. Ne pas créer de super-admin pour un usage quotidien.

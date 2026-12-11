@@ -1,0 +1,105 @@
+---
+title: API et webhooks
+description: Clés API, scopes, webhooks signés et intégration n8n.
+---
+
+![Clés API](/kwiktalk/clients/12-api-keys.png)
+
+Pages : `/api-keys`, documentation : `/docs/api`
+
+L'API v1 permet d'envoyer des messages, gérer contacts, conversations et webhooks. Le contrat canonique est `docs/openapi.yaml` du dépôt.
+
+## Clés API
+
+Accès réservé aux owners et admins.
+
+| Action | Où | Détail |
+|---|---|---|
+| Créer | **New API key** | Nom, numéro, scopes, mode, allowlist IP, expiration |
+| Lire | Liste des clés | Nom, numéro, scopes, mode, dernière utilisation, expiration |
+| Supprimer | Bouton de la clé | Révocation immédiate |
+| Régénérer | Non disponible | Créer une nouvelle clé puis supprimer l'ancienne |
+
+### Champs
+
+| Champ | Détail |
+|---|---|
+| `name` | Obligatoire, ≤ 80 caractères |
+| `whatsapp_number_id` | Numéro auquel la clé est rattachée |
+| `scopes` | Au moins un scope |
+| `mode` | `live` ou `test` |
+| `ip_allowlist` | Liste d'IP séparées par des virgules, optionnelle |
+| `expires_in_days` | `0` = jamais |
+
+### Scopes
+
+- `messages:send`
+- `messages:read`
+- `conversations:read`
+- `conversations:write` (assignation et handoff)
+- `contacts:read`
+- `contacts:write`
+- `templates:read`
+- `numbers:read` (inclut la vérification de numéro)
+- `webhooks:manage`
+- `*`
+
+La clé complète n'est affichée qu'à la création. La copier immédiatement dans un coffre-fort.
+
+## Authentification
+
+```bash
+curl https://votre-domaine/api/v1/messages \
+  -H "Authorization: Bearer <clé>" \
+  -H "Content-Type: application/json" \
+  -d '{"to":"237692798776","text":"Bonjour"}'
+```
+
+Les écritures sont idempotentes via une clé d'idempotence. Le mode `test` n'envoie pas de message réel.
+
+## Actions principales
+
+| Méthode | Chemin | Scope |
+|---|---|---|
+| `POST` | `/api/v1/messages` | `messages:send` |
+| `GET` | `/api/v1/messages` | `messages:read` |
+| `GET` | `/api/v1/conversations` | `conversations:read` |
+| `POST` | `/api/v1/conversations/{id}/assign` | `conversations:write` |
+| `POST` | `/api/v1/conversations/{id}/handoff` | `conversations:write` |
+| `GET` | `/api/v1/contacts` | `contacts:read` |
+| `POST` | `/api/v1/contacts` | `contacts:write` |
+| `POST` | `/api/v1/contacts/{id}/tags` | `contacts:write` |
+| `GET` | `/api/v1/templates` | `templates:read` |
+| `POST` | `/api/v1/numbers/{id}/check` | `numbers:read` |
+
+Les tags correspondent aux groupes de contacts et sont créés à la demande.
+
+## Webhooks entrants
+
+Les événements OpenWA arrivent sur `POST /webhooks/openwa`. La signature `X-OpenWA-Signature` (HMAC-SHA256) est vérifiée et les doublons sont éliminés par `idempotencyKey`.
+
+## Webhooks sortants
+
+Créer un endpoint avec le scope `webhooks:manage`. Les livraisons sont signées, réessayées et conservées dans une DLQ en cas d'échec.
+
+## n8n
+
+Le connecteur n8n est en BYO (apportez votre instance) :
+
+- node publié `n8n-nodes-kwiktalk` ;
+- trigger signé ;
+- workflows modèles.
+
+Voir `docs/n8n.md`.
+
+## SDK
+
+Des SDK sont disponibles pour Node, Python, PHP, Rust, Go. Voir `docs/sdk.md` et `docs/openapi.yaml`.
+
+## Bonnes pratiques
+
+1. Une clé par intégration, avec le minimum de scopes.
+2. Utiliser le mode `test` avant la production.
+3. Restreindre par IP quand c'est possible.
+4. Définir une expiration.
+5. Surveiller les livraisons de webhooks et la DLQ.

@@ -1,0 +1,48 @@
+---
+title: Plans et prix
+description: Prix en centimes et impact sur la page publique des tarifs.
+---
+
+![Prix des plans](/kwiktalk/admin/04-plans-prices.png)
+
+Section **Plan prices** de `/admin`
+
+## Modifier un prix
+
+1. Repérer le plan (Starter, Solo, Business, Growth).
+2. Modifier la valeur en **centimes / mois**.
+3. Quitter le champ : l'enregistrement est automatique (`POST /admin/plans`).
+4. Vérifier `/pricing` et `/billing`.
+
+Exemple : `1900` = 19,00 €.
+
+## Impact
+
+- Le prix est stocké dans `plan_settings`.
+- La page publique `/pricing` lit ce prix.
+- La page client `/billing` affiche le prix du plan.
+- L'administration ne modifie pas les quotas du plan, seulement le prix.
+
+## Limites et règles
+
+- Prix ≥ 0.
+- Un slug inconnu est refusé.
+- L'action est auditée (`plan.price`).
+
+## Bonnes pratiques
+
+1. Annoncer les changements de prix avant de les appliquer.
+2. Vérifier le rendu public après modification.
+3. Ne pas saisir un prix en euros dans un champ en centimes.
+4. Documenter la date et le motif du changement.
+
+## Plans
+
+| Slug | Libellé | Usage |
+|---|---|---|
+| `starter` | Starter | Gratuit, découverte |
+| `solo` | Solo | Petite équipe |
+| `business` | Business | Campagnes et API |
+| `growth` | Growth | Chatbot, flows, IA, intégrations |
+
+Les quotas sont définis dans `src/billing.rs`. Ils ne sont pas éditables depuis `/admin` ; un super-admin peut poser un override ponctuel depuis `/billing` (section overrides).

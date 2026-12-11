@@ -1,0 +1,62 @@
+---
+title: Agent IA
+description: Agent IA, base de connaissances RAG et outils CRM.
+---
+
+![Agent IA et base de connaissances](/kwiktalk/clients/10-ai.png)
+
+Page : `/ai` — plan Growth (ou flag admin)
+
+L'agent IA répond aux conversations à partir d'un prompt système et d'une base de connaissances (RAG). Il peut utiliser des outils CRM et servir de nœud `AI agent` dans un flow.
+
+## Configurer l'agent
+
+| Champ | Détail |
+|---|---|
+| **Model** | Modèle OpenRouter utilisé (ex. `qwen/qwen3.7-flash`) |
+| **Enable AI replies** | Active ou désactive les réponses IA |
+| **System prompt** | Instructions, ton, langue, limites |
+| **Temperature** | Créativité (0 = factuel, 1 = varié) |
+| **Max tokens** | Longueur maximale de la réponse |
+
+Cliquer sur **Save agent** après modification.
+
+## Base de connaissances
+
+Chaque document contient un titre et un contenu citable.
+
+- **Add document** crée le document.
+- **Delete** supprime le document.
+- Les embeddings utilisent `qwen/qwen3-embedding-8b`.
+- Si pgvector est disponible, une colonne `vector(4096)` est utilisée ; sinon repli JSONB puis recherche lexicale.
+
+Exemples de documents : tarifs, horaires, politique de retour, FAQ produit, procédure d'escalade.
+
+## Outils de l'agent
+
+| Outil | Effet |
+|---|---|
+| `handoff_to_human` | Passe la conversation en `pending` |
+| `add_tag` | Ajoute un tag au contact |
+| `add_note` | Ajoute une note interne |
+
+## Modèles et coûts
+
+- Génération : `qwen/qwen3.7-flash` (raisonnement désactivé par défaut).
+- Embeddings : `qwen/qwen3-embedding-8b`.
+- Transcription audio : `qwen/qwen3-asr-0.6b`.
+- Vision : images envoyées en data URI.
+
+Chaque appel consomme des crédits IA. Le solde est visible dans `/billing`.
+
+## Utilisation dans un flow
+
+Ajouter un nœud **AI agent** et le relier au parcours. Le nœud utilise l'agent activé du workspace et transmet l'historique récent et les documents pertinents.
+
+## Bonnes pratiques
+
+1. Écrire un prompt qui interdit d'inventer.
+2. Prévoir une escalation humaine explicite.
+3. Documenter les tarifs et conditions dans la base.
+4. Mettre à jour la base à chaque changement produit.
+5. Surveiller les crédits IA et les réponses dans la timeline.

@@ -1,0 +1,70 @@
+---
+title: Numéros WhatsApp
+description: Connexion QR, import de session, refresh et déconnexion.
+---
+
+![Liste des numéros WhatsApp](/kwiktalk/clients/02-whatsapp.png)
+
+Page : `/whatsapp`
+
+Un numéro WhatsApp correspond à une session OpenWA unique. Règle d'or : **un numéro = une session = un seul écrivain**. Ne jamais monter la même session sur deux nœuds.
+
+## CRUD
+
+| Action | Où | Détail |
+|---|---|---|
+| Créer | **Connect a number** | Libellé obligatoire (≤ 80 caractères), téléphone optionnel (≤ 32 caractères) |
+| Lire | Liste en haut de page | Statut, palier de warm-up, compteurs du jour |
+| Importer | **Use an existing OpenWA session** | ID de session/device existant (≤ 120 caractères), libellé optionnel |
+| Rafraîchir | Bouton sur la fiche | Resynchronise le statut et le QR |
+| Démarrer | Bouton sur la fiche | Démarre la session si elle est arrêtée |
+| Code d'appairage | Bouton sur la fiche | Alternative au QR, téléphone requis |
+| Déconnecter | Bouton sur la fiche | Ferme la session WhatsApp |
+| Supprimer | Bouton sur la fiche | Supprime le numéro local et sa session |
+
+## Connecter un numéro par QR
+
+1. Cliquer sur **Create session** avec un libellé.
+2. Ouvrir la fiche du numéro.
+3. Scanner le QR avec WhatsApp (Appareils connectés).
+4. Attendre le statut `CONNECTED`.
+5. Envoyer un message de test depuis l'inbox.
+
+Si le QR expire, cliquer sur **Refresh**.
+
+## Importer une session existante
+
+Utile pour migrer depuis OpenWA sans rescanner :
+
+1. Renseigner l'ID de session/device OpenWA.
+2. Cliquer sur **Attach**.
+3. Vérifier le statut et les quotas.
+
+## Anti-ban et santé
+
+Le numéro traverse des paliers de warm-up. Les envois sont limités par :
+
+- plafonds quotidien et horaire ;
+- plafond de nouvelles conversations ;
+- fenêtre d'envoi `08:00–20:00` dans le fuseau du workspace ;
+- disjoncteur de 15 minutes en cas de pic d'échecs ;
+- arrêt automatique si le taux d'échec dépasse le seuil.
+
+`whatsapp:health` tourne chaque minute pour rafraîchir le statut, mettre en quarantaine les restrictions et reconnecter dans une limite bornée.
+
+## Quotas de numéros
+
+Le nombre de numéros dépend du plan : Starter 1, Solo 2, Business 5, Growth 20. Un dépassement bloque la création.
+
+## Suppression
+
+La suppression est définitive côté KwikTalk. Elle ne supprime pas automatiquement les données côté gateway si la session y existe encore ; la révoquer aussi dans l'admin OpenWA.
+
+## Dépannage
+
+| Symptôme | Cause probable | Solution |
+|---|---|---|
+| QR permanent | Session non démarrée | Cliquer sur **Start** puis **Refresh** |
+| Statut `restricted` | Signalement WhatsApp | Pause des campagnes, vérifier les contacts, attendre la levée |
+| Envoi refusé | Fenêtre horaire ou plafond | Vérifier `/billing` et le fuseau du workspace |
+| Numéro introuvable après import | Session déjà montée ailleurs | Libérer la session sur l'autre nœud |

@@ -1,0 +1,66 @@
+---
+title: Console super-admin
+description: Administrer la plateforme, ses tenants et ses opérations.
+---
+
+La console `/admin` est réservée aux comptes super-admin. Un owner ou admin de workspace qui tente d'y accéder reçoit une erreur 403.
+
+![Console super-admin](/kwiktalk/admin/01-admin-overview.png)
+
+## Prérequis
+
+- Compte avec `users.is_super_admin = true`.
+- 2FA active (TOTP).
+- Workspace courant sélectionné.
+
+## Cartographie
+
+| Page | Rôle |
+|---|---|
+| `/admin` | Console : métriques, workspaces, utilisateurs, paiements, crédits, jobs, incidents, prix, audit |
+| `/status` | Statut public : base, queue, numéros, incidents |
+| `/workspaces` | Vue client des workspaces |
+| `/billing` | Facturation d'un workspace |
+
+## Parcours type
+
+1. Créer ou promouvoir un compte super-admin.
+2. Créer le workspace et rattacher les membres.
+3. Définir le plan, les flags et le prix.
+4. Approuver les paiements manuels.
+5. Ajuster les crédits avec un motif.
+6. Suivre les incidents et la page `/status`.
+7. Rejouer les jobs échoués.
+8. Vérifier l'audit log et les impersonations.
+
+## Fiches
+
+<Cards>
+  <Card href="/docs/super-admin/acces-admin" title="Accès super-admin">
+    Super-admin, 2FA et garde-fous.
+  </Card>
+  <Card href="/docs/super-admin/workspaces" title="Workspaces">
+    Plan, flags, suspension et membres d'un tenant.
+  </Card>
+  <Card href="/docs/super-admin/utilisateurs" title="Utilisateurs">
+    Créer, éditer, suspendre, promouvoir et impersonner.
+  </Card>
+  <Card href="/docs/super-admin/plans-et-prix" title="Plans et prix">
+    Prix en centimes et impact sur `/pricing`.
+  </Card>
+  <Card href="/docs/super-admin/paiements-et-credits" title="Paiements et crédits">
+    Paiements manuels et ajustements.
+  </Card>
+  <Card href="/docs/super-admin/incidents-et-statut" title="Incidents et statut">
+    Ouvrir, résoudre et publier sur la page de statut.
+  </Card>
+  <Card href="/docs/super-admin/jobs-et-replay" title="Jobs et replay">
+    Failed jobs, replay et précautions.
+  </Card>
+  <Card href="/docs/super-admin/audit-et-impersonation" title="Audit et impersonation">
+    Journal, impersonation et bandeau.
+  </Card>
+  <Card href="/docs/super-admin/runbook" title="Runbook">
+    Checklist quotidienne et procédures d'incident.
+  </Card>
+</Cards>

@@ -1,0 +1,15 @@
+{
+  "title": "Agent",
+  "pages": [
+    "index",
+    "contacts",
+    "groupes-contacts",
+    "inbox",
+    "pipeline",
+    "templates",
+    "campagnes",
+    "chatbot",
+    "flows",
+    "agent-ia"
+  ]
+}

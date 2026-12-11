@@ -1,0 +1,57 @@
+---
+title: Site public et pages d'information
+description: Pages marketing, légales, statut et SEO du site public.
+---
+
+![Page d’accueil](/kwiktalk/clients/17-home.png)
+
+![Page tarifs](/kwiktalk/clients/17-pricing.png)
+
+Pages accessibles sans compte :
+
+| Page | Chemin | Contenu |
+|---|---|---|
+| Accueil | `/` | Positionnement, fonctionnalités, tarifs, appel à l'action |
+| Tarifs | `/pricing` | Plans, prix, calculateur de volume |
+| Solutions | `/solutions` | Marketing, support, ventes, intégrations |
+| Produit | `/product/inbox`, `/product/campaigns`, `/product/chatbot`, `/product/api` | Détail d'une fonction |
+| FAQ | `/faq` | Questions fréquentes |
+| À propos | `/about` | Mission et principes |
+| Contact | `/contact` | Email de contact |
+| Aide | `/help` | Guides de démarrage |
+| Changelog | `/changelog` | Nouveautés |
+| Anti-ban | `/anti-ban` | Risques Baileys et garde-fous |
+| Sécurité | `/security` | Protection des données |
+| Légal | `/legal/terms`, `/legal/privacy`, `/legal/dpa`, `/legal/cookies`, `/legal/mentions` | CGU, confidentialité, DPA, cookies, mentions |
+| Statut | `/status` | État de la base, de la queue, des numéros et incidents |
+| API | `/docs/api` | Documentation développeur |
+| Sitemap | `/sitemap.xml` | Plan du site |
+| Robots | `/robots.txt` | Règles de crawl |
+
+## Parcours visiteur
+
+1. Arriver sur `/` ou une page produit.
+2. Comparer les plans sur `/pricing`.
+3. Lire la FAQ et les pages légales.
+4. Créer un compte via **Essai gratuit** ou **Commencer**.
+
+## SEO et partage
+
+- Chaque page publique a un titre, une description, une URL canonique et des balises Open Graph/Twitter.
+- Les données structurées JSON-LD décrivent l'organisation, le site, l'application et la FAQ.
+- Le sitemap et le robots autorisent les crawlers classiques et les robots IA, tout en excluant les espaces privés.
+
+## Notes
+
+- Les prix affichés proviennent de `plan_settings`, modifiés par le super-admin.
+- Les pages légales rappellent que la V1 utilise Baileys, une connexion non officielle.
+- `/status` est public et n'expose aucune donnée client.
+- L’accueil et les pages produit affichent des aperçus réels de l’application (inbox, campagnes, flows, tableau de bord).
+
+## Rendu mobile
+
+Les pages publiques et l’application sont utilisables sur mobile.
+
+![Accueil sur mobile](/kwiktalk/clients/mobile-home.png)
+
+![Contacts sur mobile](/kwiktalk/clients/mobile-contacts.png)

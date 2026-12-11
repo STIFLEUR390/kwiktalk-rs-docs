@@ -1,0 +1,48 @@
+---
+title: Rôle agent
+description: Traiter les conversations, les contacts, les campagnes et les automatisations WhatsApp.
+---
+
+Le rôle `agent` couvre le quotidien opérationnel du workspace : répondre dans l'inbox, tenir les contacts à jour, lancer les campagnes et automatiser les réponses.
+
+La configuration du workspace, les numéros, les clés API et la facturation restent aux rôles `owner` et `admin`.
+
+<Cards>
+  <Card href="/docs/agent/contacts" title="Contacts et consentement">
+    CRUD, validation des numéros, import CSV, opt-out et blocage.
+  </Card>
+  <Card href="/docs/agent/groupes-contacts" title="Groupes de contacts">
+    Listes nommées utilisées comme audiences de campagne.
+  </Card>
+  <Card href="/docs/agent/inbox" title="Inbox partagée">
+    Conversations, assignation, notes, réponses rapides et handoff.
+  </Card>
+  <Card href="/docs/agent/pipeline" title="Pipeline">
+    Étapes, équipes et champs personnalisés.
+  </Card>
+  <Card href="/docs/agent/templates" title="Templates">
+    Messages réutilisables, versions, validation et aperçu.
+  </Card>
+  <Card href="/docs/agent/campagnes" title="Campagnes">
+    Pré-vol, test, lancement, pause et rapport.
+  </Card>
+  <Card href="/docs/agent/chatbot" title="Chatbot">
+    Règles de réponse automatique et handoff.
+  </Card>
+  <Card href="/docs/agent/flows" title="Flows">
+    Scénarios multi-étapes sur canvas.
+  </Card>
+  <Card href="/docs/agent/agent-ia" title="Agent IA">
+    Prompt système, base de connaissances RAG et outils CRM.
+  </Card>
+</Cards>
+
+<Callout type="info">
+  Chatbot, Flows et Agent IA sont réservés au plan Growth, sauf flag activé par un super-admin.
+</Callout>
+
+## Rappels
+
+- Un numéro WhatsApp = une session = un seul écrivain.
+- Une campagne ne part que vers des contacts avec consentement et sans opt-out.
+- Le rôle est vérifié à chaque action côté serveur.

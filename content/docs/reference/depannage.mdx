@@ -1,0 +1,79 @@
+---
+title: Dépannage
+description: Problèmes fréquents et solutions par domaine.
+---
+
+![Page de statut](/kwiktalk/clients/16-status.png)
+
+## Connexion
+
+| Symptôme | Cause | Solution |
+|---|---|---|
+| « Email non vérifié » | Lien non cliqué | Renvoyer depuis `/verify-email` |
+| 2FA demandée sans code | Owner/admin sans TOTP | Utiliser le code de l'application ; sinon réinitialiser via admin |
+| Code TOTP refusé | Horloge décalée | Synchroniser l'heure du téléphone |
+| 403 sur une page | Rôle insuffisant | Demander owner/admin ou vérifier le rôle |
+
+## WhatsApp
+
+| Symptôme | Cause | Solution |
+|---|---|---|
+| QR sans fin | Session non démarrée | **Start** puis **Refresh** |
+| `restricted` | Signalement | Pause campagnes, vérifier contacts, attendre |
+| Envoi refusé | Fenêtre/plafond anti-ban | Vérifier l'heure du workspace et `/billing` |
+| Numéro absent | Session montée ailleurs | Libérer la session sur l'autre nœud |
+
+## Contacts
+
+| Symptôme | Cause | Solution |
+|---|---|---|
+| Téléphone refusé | Moins de 8 ou plus de 15 chiffres | Corriger le format international |
+| Doublon | Même numéro dans le workspace | Le contact existant est mis à jour |
+| Import ignoré | CSV mal formé ou numéro invalide | Vérifier les colonnes et les lignes comptées |
+| Contact absent des campagnes | Opt-out, blocage ou absence de consentement | Vérifier la colonne Consent |
+
+## Templates
+
+| Symptôme | Cause | Solution |
+|---|---|---|
+| Template en `draft` | Validation en erreur | Corriger les erreurs listées |
+| Suppression refusée | Template utilisé par une campagne | Annuler/archiver la campagne concernée |
+| Variables non remplacées | Correspondance manquante | Renseigner `1=name` |
+| Média refusé | Type sans URL ou inverse | Fournir les deux |
+
+## Campagnes
+
+| Symptôme | Cause | Solution |
+|---|---|---|
+| Bouton Launch sans effet | Pré-vol en erreur | Lire les points rouges |
+| 0 destinataire | Audience vide ou filtrée | Vérifier groupe/étape et consentement |
+| Envois lents | Délais anti-ban | Normal ; attendre ou réduire l'audience |
+| Crédits insuffisants | Solde messages | Acheter des crédits |
+| Campagne bloquée | Disjoncteur/fenêtre | Attendre la reprise ou vérifier le numéro |
+
+## Chatbot / Flows / IA
+
+| Symptôme | Cause | Solution |
+|---|---|---|
+| Fonction grisée | Plan sans la fonction | Passer au plan Growth ou demander un flag |
+| Pas de réponse | Règle inactive / cooldown / plafond | Vérifier statut, priorité et limites |
+| Flow bloqué | Nœud sans suite ou boucle | Ajouter `End` ou `Hand off` |
+| IA sans réponse | Agent désactivé ou crédits IA épuisés | Activer l'agent, recharger les crédits |
+
+## Facturation
+
+| Symptôme | Cause | Solution |
+|---|---|---|
+| Paiement en attente | Paiement manuel | Attente d'approbation super-admin |
+| Plan inchangé | Rôle insuffisant | Utiliser owner/admin/billing |
+| Prix affiché différent | Prix piloté par l'admin | Vérifier `/pricing` |
+
+## Support
+
+Consulter `/status` pour l'état de la base, de la queue et des numéros. Contacter le support avec :
+
+- workspace ;
+- page et action ;
+- heure approximative ;
+- message d'erreur exact ;
+- identifiant de campagne/conversation si applicable.

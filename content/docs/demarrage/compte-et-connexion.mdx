@@ -1,0 +1,96 @@
+---
+title: Démarrage et onboarding
+description: Créer un compte, vérifier l'email, se connecter et compléter l'onboarding.
+---
+
+![Onboarding d’un workspace](/kwiktalk/clients/01-onboarding.png)
+
+## 1. Créer un compte
+
+1. Ouvrir `/register`.
+2. Renseigner nom, email et mot de passe.
+3. Valider : un email de vérification est envoyé (Mailpit en local, transport configuré en production).
+4. Cliquer sur le lien de vérification ou demander un nouvel envoi depuis `/verify-email`.
+
+Un compte non vérifié ne peut pas utiliser l'application.
+
+## 2. Se connecter
+
+1. Ouvrir `/login`.
+2. Saisir email et mot de passe.
+3. Si la 2FA est active, saisir le code à 6 chiffres sur `/two-factor/challenge`.
+
+Après connexion, l'application ouvre le workspace courant ou `/workspaces` si aucun workspace n'est sélectionné.
+
+## 3. Activer la 2FA (owner et admin)
+
+La 2FA est obligatoire pour les rôles `owner` et `admin` à la première connexion.
+
+1. La page `/two-factor/setup` affiche un secret et une URL `otpauth://`.
+2. Ajouter le secret dans une application d'authentification (Google Authenticator, Aegis, 1Password…).
+3. Saisir le code à 6 chiffres et cliquer sur **Enable**.
+4. Le code est vérifié puis le secret est chiffré en base.
+
+Conseils :
+
+- Sauvegarder le secret dans un coffre-fort.
+- Ne jamais partager un code TOTP.
+- En cas de perte, un super-admin peut réinitialiser le compte (voir `admin/03-utilisateurs.md`).
+
+## 4. Accepter les conditions Baileys
+
+Après la 2FA, la page `/terms/baileys` rappelle que :
+
+- la V1 utilise OpenWA/Baileys, une connexion non officielle ;
+- un numéro peut être restreint ou banni par WhatsApp ;
+- l'anti-ban (fenêtre d'envoi, quotas, warm-up) réduit le risque sans le supprimer ;
+- l'utilisateur doit respecter le consentement des contacts et la réglementation applicable.
+
+Cocher les deux cases puis **Accept and continue**.
+
+## 5. Onboarding
+
+La page `/onboarding` liste les étapes de mise en route. Chaque étape peut être marquée comme terminée ; les étapes restantes sont rappelées sur le tableau de bord.
+
+Étapes typiques :
+
+1. Workspace créé.
+2. Conditions Baileys acceptées.
+3. Numéro WhatsApp connecté.
+4. Premier contact importé.
+5. Premier template créé.
+6. Première campagne ou première règle chatbot.
+
+Les liens de l'onboarding mènent directement aux pages concernées.
+
+## 6. Choisir ou créer un workspace
+
+- `/workspaces` liste les workspaces dont vous êtes membre.
+- **Create** crée un nouveau workspace ; vous en devenez owner.
+- Un clic sur un workspace le sélectionne et ouvre son onboarding.
+- Le workspace courant est stocké en session ; il peut être changé à tout moment.
+
+## 7. Rôles
+
+| Rôle | Portée |
+|---|---|
+| `owner` | Contrôle total, facturation, membres, réglages |
+| `admin` | Gestion opérationnelle, membres, réglages, facturation |
+| `agent` | Inbox, contacts, campagnes, chatbot, flows |
+| `viewer` | Lecture seule |
+| `billing` | Facturation et crédits |
+
+Un workspace doit conserver au moins un owner. Les invitations avec le rôle owner sont refusées : il faut d'abord transférer la propriété.
+
+## 8. Tableau de bord
+
+`/dashboard` affiche les indicateurs du workspace, des graphiques d’activité, les dernières conversations et des exports CSV, adaptés à votre rôle (owner, admin, agent, viewer, billing).
+
+L’onboarding reste accessible depuis le tableau de bord et la page `/onboarding`.
+
+## 9. Vérifications après le premier login
+
+- Le nom du workspace s'affiche dans l'en-tête.
+- Le fuseau horaire est correct (`/workspaces`, défaut `Africa/Douala`).
+- Le plan et les quotas sont visibles dans `/billing`.
+- Un numéro WhatsApp est connecté avant toute campagne.

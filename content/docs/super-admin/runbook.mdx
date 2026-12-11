@@ -1,0 +1,77 @@
+---
+title: Runbook d'exploitation
+description: Checklist quotidienne et procédures d'incident.
+---
+
+![Page de statut publique](/kwiktalk/admin/09-status.png)
+
+## Quotidien
+
+1. Ouvrir `/status` : base, queue, jobs échoués, numéros connectés, incidents.
+2. Ouvrir `/admin` : métriques, paiements en attente, jobs échoués.
+3. Vérifier les incidents ouverts.
+4. Vérifier les numéros en quarantaine.
+5. Contrôler la profondeur de queue.
+
+## Hebdomadaire
+
+1. Revoir les workspaces suspendus.
+2. Vérifier les crédits négatifs ou incohérents.
+3. Contrôler les prix des plans sur `/pricing`.
+4. Revoir les comptes super-admin.
+5. Vérifier les sauvegardes de sessions WhatsApp.
+
+## Mensuel
+
+1. Revoir les plans et quotas.
+2. Nettoyer les invitations expirées.
+3. Vérifier les cookies et la politique de confidentialité.
+4. Revoir les accès API et les webhooks morts.
+5. Tester une restauration de sauvegarde.
+
+## Incident : gateway WhatsApp indisponible
+
+1. Vérifier `/status` et les logs.
+2. Mettre un incident `major` sur `/status`.
+3. Pauser les campagnes en cours.
+4. Vérifier la clé `OPENWA_API_KEY` et la session.
+5. Rejouer les jobs après rétablissement.
+
+## Incident : queue bloquée
+
+1. Vérifier `queue:work`.
+2. Inspecter les failed jobs.
+3. Corriger la cause.
+4. Rejouer par petits lots.
+5. Surveiller la profondeur.
+
+## Incident : fuite de secret
+
+1. Révoquer la clé ou le mot de passe.
+2. Faire tourner le secret.
+3. Vérifier l'audit log et les sessions.
+4. Informer les clients concernés si nécessaire.
+
+## Suspension d'un tenant
+
+1. Prévenir le client.
+2. Suspendre via `/admin`.
+3. Tracer le motif.
+4. Réactiver après résolution.
+
+## Vérifications de déploiement
+
+- Migrations appliquées.
+- Workers démarrés (`default`, `campaigns`).
+- Scheduler actif (`campaigns:dispatch-due`, `whatsapp:health`).
+- `OPENWA_BASE_URL` et webhook accessibles.
+- Mail configuré.
+- `/status` vert.
+- `/pricing` et `/` rendent correctement.
+
+## Contacts utiles
+
+- Documentation produit : `docs/`
+- Contrat API : `docs/openapi.yaml`
+- Déploiement : `docs/deploy.md`
+- OpenWA : `docs/openwa/`

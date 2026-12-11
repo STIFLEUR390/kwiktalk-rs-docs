@@ -1,0 +1,111 @@
+---
+title: Campagnes
+description: Créer, pré-vérifier, tester, lancer et suivre une campagne.
+---
+
+![Nouvelle campagne et liste](/kwiktalk/clients/07-campaigns.png)
+
+![Pré-vol, test et lancement](/kwiktalk/clients/07-campaign-show.png)
+
+Pages : `/campaigns` et `/campaigns/{id}`
+
+Une campagne envoie un template à une audience opt-in, avec délais aléatoires et garde-fous anti-ban. Elle consomme des crédits réservés puis capturés à l'envoi.
+
+## Créer une campagne (draft)
+
+1. Ouvrir `/campaigns`.
+2. Renseigner **Campaign name** (obligatoire, ≤ 120 caractères).
+3. Choisir un **Template** approuvé.
+4. Choisir un **WhatsApp number** connecté.
+5. Choisir l'audience :
+   - **All contacts (with consent)** ;
+   - **Contact group** (sélectionner le groupe) ;
+   - **Pipeline stage** (sélectionner l'étape) ;
+   - **Manual contact IDs** (liste séparée par des virgules).
+6. Régler **Minimum delay seconds** et **Maximum delay seconds** (1 à 3 600).
+7. Cliquer sur **Create draft**.
+
+La campagne est créée en `draft`. Elle n'envoie rien tant qu'elle n'est pas lancée ou planifiée.
+
+## Cycle de vie
+
+| Statut | Signification |
+|---|---|
+| `draft` | Créée, non lancée |
+| `scheduled` | Lancée à une heure future |
+| `running` | En cours d'envoi |
+| `paused` | Suspendue |
+| `completed` | Tous les destinataires traités |
+| `cancelled` | Annulée, crédits réservés remboursés |
+| `failed` | Erreur bloquante |
+
+## Pré-vol
+
+La fiche campagne affiche un pré-vol avant lancement :
+
+- template approuvé ;
+- numéro connecté ;
+- audience non vide et consentante ;
+- crédits disponibles ;
+- fenêtre et plafonds anti-ban ;
+- chevauchement avec une autre campagne.
+
+Corriger les points rouges avant de lancer.
+
+## Tester
+
+Le formulaire **Test** envoie le template à 1 à 3 numéros, sans consommer l'audience. Utile pour vérifier le rendu et les variables.
+
+## Lancer
+
+- **Launch** démarre l'envoi immédiatement.
+- **Schedule** planifie dans 1 à 720 heures.
+- **Pause** suspend l'envoi.
+- **Resume** reprend.
+- **Cancel** annule et rembourse les crédits réservés non consommés.
+- **Follow-up** crée une campagne de relance planifiée à 24 heures.
+
+Les envois partent par la file `campaigns`. Un worker `queue:work --queue=campaigns` doit tourner.
+
+## Crédits
+
+1. Les crédits sont réservés au lancement.
+2. Chaque message envoyé capture un crédit.
+3. Les crédits non consommés sont libérés à la fin ou à l'annulation.
+
+Solde et réservations sont visibles dans `/billing`.
+
+## Rapport
+
+**Report** exporte un CSV :
+
+`phone,name,status,provider_message_id,error,sent_at`
+
+Les statuts par destinataire permettent d'identifier les échecs et les numéros invalides.
+
+## Anti-ban
+
+Les envois respectent :
+
+- la fenêtre `08:00–20:00` du workspace ;
+- le warm-up du numéro ;
+- les plafonds quotidien/heure/nouvelles conversations ;
+- le disjoncteur en cas d'échecs ;
+- les délais aléatoires entre messages.
+
+Une campagne peut être mise en pause automatiquement ou refusée au lancement.
+
+## Limites
+
+- Modifier une campagne : non proposé dans l'interface ; créer une nouvelle campagne si l'audience ou le template change.
+- Supprimer une campagne : non proposé ; **Cancel** conserve l'historique et rembourse le reliquat.
+- Plan requis : la fonction Campagnes doit être active (Business/Growth ou flag admin).
+- Les contacts opt-out, bloqués ou sans consentement sont exclus.
+
+## Bonnes pratiques
+
+1. Importer et vérifier le consentement avant tout.
+2. Envoyer un test sur un numéro interne.
+3. Commencer par une petite audience.
+4. Lancer en matinée dans la fenêtre autorisée.
+5. Surveiller le rapport d'échecs et mettre en pause au premier signal.

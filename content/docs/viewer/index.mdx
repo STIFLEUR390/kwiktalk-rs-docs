@@ -1,0 +1,26 @@
+---
+title: Rôle viewer
+description: Accès en lecture seule aux données du workspace.
+---
+
+Le rôle `viewer` permet de consulter un workspace sans modifier ses données. Il est prévu pour les observateurs : direction, audit, support de niveau 2.
+
+## Pages accessibles
+
+| Page | Accès |
+|---|---|
+| [Tableau de bord](/docs/demarrage/tableau-de-bord) | Indicateurs, graphiques et exports |
+| [Inbox](/docs/agent/inbox) | Lecture des conversations |
+| [Contacts](/docs/agent/contacts) | Consultation des contacts |
+
+<Callout type="warn">
+  Le rôle est vérifié côté serveur. Une action d'écriture refusée renvoie une erreur même si le bouton est visible dans l'interface.
+</Callout>
+
+## Bonnes pratiques
+
+1. Utiliser `viewer` par défaut pour toute personne qui n'a pas besoin d'agir.
+2. Passer à `agent`, `admin` ou `owner` uniquement pour un besoin explicite.
+3. Retirer le membre dès que l'accès n'est plus nécessaire.
+
+Voir la [matrice des rôles](/docs/reference) pour comparer les permissions.

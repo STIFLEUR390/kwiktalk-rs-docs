@@ -1,0 +1,100 @@
+---
+title: Tableau de bord
+description: Indicateurs, graphiques, imports et exports adaptés à chaque rôle.
+---
+
+Page : `/dashboard`
+
+Le tableau de bord est la page d’accueil après connexion. Il adapte les indicateurs, graphiques et tableaux au rôle de l’utilisateur dans le workspace.
+
+![Tableau de bord](/kwiktalk/clients/18-dashboard.png)
+
+## Ce que contient la page
+
+### Indicateurs
+
+Tous les rôles voient :
+
+- contacts du workspace ;
+- conversations actives ;
+- messages entrants et sortants des 7 derniers jours ;
+- messages non lus (ou conversations assignées pour un agent).
+
+Les rôles `owner`, `admin` et `billing` voient en plus :
+
+- campagnes actives et total de campagnes ;
+- templates ;
+- crédits messages ;
+- crédits IA.
+
+### Graphiques
+
+| Graphique | Lecture |
+|---|---|
+| Activité 7 jours | Messages entrants (vert) et sortants (noir) par jour |
+| Statut des conversations | Répartition open / pending / resolved / snoozed |
+| Pipeline | Conversations par étape du tunnel |
+| Campagnes | Répartition par statut (draft, scheduled, running…) |
+
+Les graphiques sont générés en SVG/CSS, sans dépendance externe.
+
+### Tableaux
+
+- **Dernières conversations** : contact, statut, aperçu, assignation, non lus, date. Chaque ligne ouvre l’inbox.
+- **Charge de l’équipe** (`owner`/`admin`) : conversations assignées par agent.
+- **Campagnes récentes** (`owner`/`admin`) : statut, destinataires, envois, échecs.
+- **Consommation du plan** (`billing` ou `owner`) : utilisé / limite par quota.
+
+## Importation
+
+Le bloc **Importer des contacts** accepte un CSV :
+
+```csv
+phone,name,email,consent_source,consent_proof
+237692798776,Aplix,ops@example.com,site,https://example.com/consent
+```
+
+- Les numéros existants sont mis à jour.
+- Les numéros invalides sont ignorés.
+- Le quota de contacts du plan est vérifié.
+- Le résultat s’affiche en message de confirmation.
+
+Pour un import plus détaillé, utiliser `/contacts`.
+
+## Exportation
+
+- **Rapport du tableau de bord (CSV)** : `/dashboard/export` — indicateurs, activité par jour, statuts et pipeline.
+- **Contacts (CSV)** : `/contacts/export` — carnet complet avec consentement, opt-out et blocage.
+
+Les exports respectent le workspace courant.
+
+## Rôles
+
+| Rôle | Accès |
+|---|---|
+| `owner` | Tous les indicateurs, charge d’équipe, campagnes, facturation, import/export |
+| `admin` | Idem owner (hors actions de facturation réservées) |
+| `agent` | Vue personnelle : conversations assignées, non lus, import/export |
+| `viewer` | Lecture seule, indicateurs et export |
+| `billing` | Crédits, consommation, plan, export |
+
+Un utilisateur sans workspace est redirigé vers `/workspaces`.
+
+![Vue agent du tableau de bord](/kwiktalk/clients/18-dashboard-agent.png)
+
+## Bonnes pratiques
+
+1. Vérifier les non lus et la charge d’équipe chaque matin.
+2. Contrôler les crédits avant de lancer une campagne.
+3. Exporter le rapport CSV pour un suivi hebdomadaire.
+4. Importer les contacts avec leur source de consentement.
+5. Utiliser `/onboarding` pour les étapes de mise en route.
+
+## Dépannage
+
+| Symptôme | Cause | Solution |
+|---|---|---|
+| Redirection vers `/workspaces` | Aucun workspace sélectionné | Choisir un workspace |
+| Graphiques vides | Aucune donnée sur la période | Vérifier les messages et conversations |
+| Import sans effet | CSV ou numéros invalides | Vérifier les colonnes et le résultat |
+| Crédits à 0 | Solde épuisé | Acheter des crédits dans `/billing` |

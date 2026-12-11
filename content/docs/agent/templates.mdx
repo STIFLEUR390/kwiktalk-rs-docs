@@ -1,0 +1,90 @@
+---
+title: Templates de message
+description: Messages réutilisables, versions, validation et aperçu.
+---
+
+![Nouveau template et liste](/kwiktalk/clients/06-templates.png)
+
+![Fiche template, aperçu et versions](/kwiktalk/clients/06-template-show.png)
+
+Pages : `/templates` et `/templates/{id}`
+
+Un template est un message réutilisable (marketing, utilitaire, authentification) avec variables, média optionnel et validation. Chaque modification crée une nouvelle version ; l'historique est conservé.
+
+## CRUD
+
+| Action | Où | Détail |
+|---|---|---|
+| Créer | **New template** | Crée la version 1 |
+| Lire | Liste + fiche | Liste triée par dernière modification |
+| Modifier | Fiche, **Edit (creates a new version)** | Crée une nouvelle version, ne détruit pas l'ancienne |
+| Restaurer | Fiche, historique | Une version ancienne est recopiée comme nouvelle version |
+| Supprimer | Fiche, **Delete** | Refusé si le template est utilisé par une campagne |
+
+## Champs
+
+| Champ | Règle |
+|---|---|
+| `name` | Obligatoire, ≤ 120 caractères, unique par workspace |
+| `category` | Obligatoire, ≤ 60 caractères (`marketing`, `utility`, `authentication`…) |
+| `language` | Obligatoire, ≤ 8 caractères (`fr`, `en`…) |
+| `body` | Obligatoire, ≤ 4 096 caractères |
+| `header` | Optionnel, ≤ 1 024 caractères |
+| `footer` | Optionnel, ≤ 1 024 caractères |
+| `media_type` | Optionnel : `image`, `video`, `document`… |
+| `media_url` | Obligatoire si un type de média est fourni |
+| `variables` | Correspondance `1=name`, une par ligne |
+
+## Validation automatique
+
+Les erreurs bloquent la validation et laissent le template en `draft` :
+
+- corps vide ;
+- corps > 4 096 caractères ;
+- header ou footer > 1 024 caractères ;
+- plus de 20 variables ;
+- type de média sans URL, ou URL sans type ;
+- variables numériques et nommées mélangées (avertissement).
+
+Des avertissements sont ajoutés pour :
+
+- absence de mention STOP / désinscription sur un template marketing ;
+- plus de trois liens ;
+- corps de moins de 20 caractères ;
+- variables numériques et nommées mélangées.
+
+Le score heuristique (0 à 100) récompense les variables, la mention STOP, une longueur de 20 à 600 caractères et un média ; il pénalise les liens excessifs.
+
+Un template valide passe en `approved`. Le score IA est indicatif.
+
+## Variables
+
+Deux styles sont acceptés :
+
+- numériques : `Bonjour {{1}}, votre commande est prête.`
+- nommées : `Bonjour {{name}}, votre commande est prête.`
+
+La correspondance `variables` alimente l'aperçu et l'envoi. Ne pas mélanger les deux styles dans un même template.
+
+## Aperçu
+
+La fiche affiche un aperçu type WhatsApp. Sélectionner un contact réel pour remplacer les variables ; l'aperçu utilise ses nom et téléphone.
+
+## Versions
+
+- Chaque enregistrement incrémente `current_version`.
+- L'historique liste version, date, score et auteur.
+- **Restore** recopie une version ancienne dans une nouvelle version.
+- Supprimer le template supprime aussi son historique, uniquement s'il n'est utilisé par aucune campagne.
+
+## Utilisation dans une campagne
+
+Le template doit être `approved` et rattaché au workspace. La campagne fige la version courante au moment de sa création.
+
+## Bonnes pratiques
+
+1. Rédiger court, clair, avec une seule action.
+2. Toujours inclure un moyen de désinscription pour le marketing.
+3. Tester avec un vrai contact avant une campagne.
+4. Ne pas modifier un template utilisé par une campagne en cours : créer une nouvelle version ou un nouveau template.
+5. Vérifier le score et les avertissements avant approbation.

@@ -1,0 +1,15 @@
+{
+  "title": "Super-admin",
+  "pages": [
+    "index",
+    "acces-admin",
+    "workspaces",
+    "utilisateurs",
+    "plans-et-prix",
+    "paiements-et-credits",
+    "incidents-et-statut",
+    "jobs-et-replay",
+    "audit-et-impersonation",
+    "runbook"
+  ]
+}

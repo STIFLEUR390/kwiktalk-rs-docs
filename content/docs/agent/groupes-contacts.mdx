@@ -1,0 +1,47 @@
+---
+title: Groupes de contacts
+description: Créer des listes de contacts et les utiliser comme audiences.
+---
+
+![Groupes de contacts](/kwiktalk/clients/04-groups.png)
+
+Page : `/contacts`, carte **Groups**
+
+Un groupe est une liste nommée de contacts, utilisée comme audience de campagne. Les groupes sont isolés par workspace.
+
+## CRUD
+
+| Action | Où | Détail |
+|---|---|---|
+| Créer | Champ **VIP** + **Create** | Nom obligatoire, ≤ 80 caractères |
+| Lire | Liste sous le formulaire | Tous les groupes du workspace, triés par nom |
+| Renommer | Champ pré-rempli + Entrée ou perte de focus | Enregistre le nouveau nom immédiatement |
+| Supprimer | **Delete** à côté du groupe | Confirmation demandée, les liens contact-groupe sont supprimés |
+| Ajouter un contact | **Contact…** + **Group…** + **Add to group** | Ajoute le contact au groupe, sans doublon |
+
+## Utilisation dans une campagne
+
+Dans `/campaigns`, choisir l'audience **Contact group** puis sélectionner le groupe. La campagne ne cible que les contacts consentants et non désinscrits.
+
+## Validation et limites
+
+- Le nom est obligatoire et limité à 80 caractères.
+- Le nom n'est pas unique : deux groupes peuvent porter le même nom, ce qui est déconseillé.
+- Ajouter deux fois le même contact au même groupe ne crée pas de doublon.
+- Le quota de contacts du plan s'applique aux contacts, pas au nombre de groupes.
+
+## Cas d'usage
+
+| Groupe | Usage |
+|---|---|
+| `Clients VIP` | Offres anticipées, support prioritaire |
+| `Opt-in site` | Contacts issus du formulaire du site |
+| `Relances panier` | Panier abandonné, avec consentement marketing |
+| `Agences` | Communication B2B |
+
+## Bonnes pratiques
+
+1. Nommer les groupes par finalité et par source.
+2. Vérifier le groupe avant chaque campagne.
+3. Retirer les contacts opt-out au niveau contact ; l'application filtre déjà.
+4. Supprimer les groupes obsolètes pour éviter les erreurs de ciblage.

@@ -1,0 +1,62 @@
+---
+title: Workspace, rôles et membres
+description: Membres, invitations, rôles et fuseau horaire du workspace.
+---
+
+![Workspaces et fuseau horaire](/kwiktalk/clients/14-workspaces.png)
+
+Page : `/workspaces` et `/workspaces/{id}/members`
+
+## Workspace
+
+Un workspace isole les données d'une organisation : contacts, conversations, numéros, campagnes, templates, crédits, membres.
+
+| Action | Où | Détail |
+|---|---|---|
+| Créer | `/workspaces` → **New workspace** | Nom obligatoire ; vous devenez owner |
+| Lister | `/workspaces` | Workspaces dont vous êtes membre |
+| Sélectionner | Clic sur un workspace | Définit le workspace courant |
+| Fuseau horaire | `/workspaces` → **Save timezone** | Nom IANA, ex. `Africa/Douala` ; pilote la fenêtre anti-ban |
+
+Le workspace courant est stocké en session. Changer de workspace recharge l'onboarding et les données.
+
+## Membres
+
+| Action | Où | Détail |
+|---|---|---|
+| Inviter | `/workspaces/{id}/members` → **Invite** | Email + rôle ; un lien d'invitation est généré |
+| Accepter | `/invitations/{workspace}/{token}` | Le lien doit correspondre à l'email du compte connecté |
+| Changer le rôle | Membres → sélecteur de rôle | Owner/admin uniquement |
+| Retirer | Membres → bouton de retrait | Owner/admin uniquement |
+| Révoquer une invitation | Membres → invitations | Supprime le lien non utilisé |
+
+Un workspace doit garder au moins un owner : le dernier owner ne peut pas être rétrogradé.
+
+Les invitations owner sont refusées : transférer d'abord la propriété.
+
+## Rôles
+
+| Rôle | Peut |
+|---|---|
+| `owner` | Tout, y compris facturation, membres, plans et suppression |
+| `admin` | Gestion opérationnelle, membres, facturation, réglages |
+| `agent` | Inbox, contacts, campagnes, chatbot, flows |
+| `viewer` | Lecture seule |
+| `billing` | Facturation, paiements, crédits |
+
+Le rôle est vérifié à chaque action côté serveur, pas seulement dans l'interface.
+
+## Invitations
+
+- Le lien contient un token aléatoire haché en base.
+- Il expire.
+- Il n'est utilisable que par l'email invité.
+- L'URL d'invitation est affichée après création ; la copier et l'envoyer par un canal sûr.
+
+## Bonnes pratiques
+
+1. Un owner de secours minimum.
+2. Rôles minimaux : `agent` par défaut, `viewer` pour les observateurs.
+3. Retirer immédiatement un membre qui quitte l'organisation.
+4. Vérifier le fuseau horaire avant de lancer des campagnes.
+5. Auditer les membres régulièrement.

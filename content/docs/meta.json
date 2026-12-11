@@ -1,0 +1,13 @@
+{
+  "title": "KwikTalk",
+  "pages": [
+    "index",
+    "demarrage",
+    "agent",
+    "administration",
+    "facturation",
+    "viewer",
+    "super-admin",
+    "reference"
+  ]
+}

@@ -1,0 +1,53 @@
+---
+title: Paiements et crédits
+description: Paiements manuels, crédits et ajustements avec motif.
+---
+
+![Paiements et crédits](/kwiktalk/admin/05-credits.png)
+
+Sections **Pending payments** et **Adjust credits** de `/admin`
+
+## Paiements manuels
+
+1. Le client crée un paiement manuel depuis `/billing`.
+2. Il apparaît dans **Pending payments** avec référence, montant et crédits.
+3. Cliquer sur **Approve**.
+4. Les crédits sont ajoutés au wallet correspondant.
+5. L'action est auditée (`payment.approve`).
+
+Seuls les paiements `manual` peuvent être approuvés ici. Pour les autres fournisseurs, le webhook de paiement fait foi.
+
+## Ajuster des crédits
+
+1. Renseigner **Workspace id**.
+2. Choisir le bucket : messages, IA ou checks.
+3. Saisir un montant positif (crédit) ou négatif (débit).
+4. Renseigner un motif obligatoire (≤ 255 caractères).
+5. Cliquer sur **Apply adjustment**.
+
+L'opération écrit une transaction de crédit et une entrée d'audit (`credits.adjust`).
+
+## Vérifications
+
+- Le workspace existe.
+- Le montant est non nul.
+- Le motif est renseigné.
+- Le solde ne devient pas incohérent.
+
+## Bonnes pratiques
+
+1. Un ajustement = un motif clair (geste commercial, incident, correction).
+2. Ne jamais ajuster sans demande ou justification.
+3. Vérifier le solde dans `/billing` du client.
+4. Préférer un paiement approuvé à un ajustement gratuit.
+5. Tracer toute opération hors audit si elle est exceptionnelle.
+
+## Coupons et overrides
+
+Depuis `/billing` (super-admin) :
+
+- **Coupons** : pourcentage ou montant fixe, limite d'utilisation, expiration.
+- **Overrides** : forcer un quota de plan pour un workspace.
+- **Adjustments** : mouvement de crédits motivé.
+
+Ces actions sont réservées aux super-admins.

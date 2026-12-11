@@ -1,12 +1,15 @@
 import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
-import { appName, gitConfig } from './shared';
+import { uiTranslations } from 'fumadocs-ui/i18n';
+import { fr } from '@fumadocs/language/fr';
+import { i18n } from '@/lib/i18n';
 
-export function baseOptions(): BaseLayoutProps {
+export const translations = i18n.translations().extend(uiTranslations()).preset('fr', fr());
+
+export function baseOptions(locale: string = i18n.defaultLanguage): BaseLayoutProps {
   return {
     nav: {
-      // JSX supported
-      title: appName,
+      title: 'KwikTalk',
+      url: locale === i18n.defaultLanguage ? '/' : `/${locale}`,
     },
-    githubUrl: `https://github.com/${gitConfig.user}/${gitConfig.repo}`,
   };
 }

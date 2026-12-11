@@ -1,0 +1,70 @@
+---
+title: Facturation et crédits
+description: Plan, quotas, crédits messages et IA, paiements et factures.
+---
+
+![Facturation et crédits](/kwiktalk/clients/13-billing.png)
+
+Page : `/billing`
+
+La facturation couvre le plan, les quotas, les crédits messages/IA, les paiements, les factures et les coupons.
+
+## Plan et quotas
+
+- **Current plan** : plan effectif (essai ou abonnement).
+- **Trial active until** : date de fin d'essai.
+- **Credit price** : prix unitaire d'un crédit message.
+
+Quotas suivis : messages, vérifications de numéro, numéros, agents, contacts, campagnes, crédits IA.
+
+Changer de plan :
+
+1. Descendre à la section **Plans**.
+2. Cliquer sur **Choisir le plan**.
+3. Le changement est immédiat ; les quotas sont recalculés.
+
+Rôles autorisés : `owner`, `admin`, `billing`.
+
+## Crédits
+
+Chaque envoi de campagne consomme un crédit message. L'IA consomme des crédits IA.
+
+| Élément | Détail |
+|---|---|
+| **Credit wallets** | Soldes messages, checks, cloud API, IA |
+| **reserved** | Crédits réservés par des campagnes en cours |
+| **Usage this month** | Consommation et plafond par quota |
+
+Les crédits sont réservés au lancement d'une campagne, puis capturés à l'envoi. Une annulation libère le reliquat.
+
+## Acheter des crédits
+
+1. Section **Buy credits**.
+2. Choisir le nombre de crédits et le moyen de paiement.
+3. Valider : un paiement est créé.
+4. Un paiement manuel doit être approuvé par un super-admin (voir `admin/05-paiements-credits.md`).
+
+## Factures
+
+La section **Invoices** liste les factures. Cliquer sur une facture ouvre `/billing/invoices/{id}`.
+
+## Coupons
+
+Réservés aux super-admins. Un coupon est :
+
+- `percent` : pourcentage (1 à 100) ;
+- `fixed` : montant fixe en centimes ;
+- limité éventuellement par un nombre d'utilisations et une date d'expiration.
+
+Un code déjà utilisé est refusé. Appliquer le coupon au moment du paiement.
+
+## Alertes
+
+Des alertes de consommation (messages, crédits IA…) peuvent être configurées. Elles préviennent avant le dépassement du quota.
+
+## Bonnes pratiques
+
+1. Surveiller les crédits réservés avant de lancer plusieurs campagnes.
+2. Acheter des crédits avant une grosse campagne.
+3. Vérifier la facture et le moyen de paiement.
+4. Contrôler le prix des plans sur `/pricing` : il est piloté par l'admin.

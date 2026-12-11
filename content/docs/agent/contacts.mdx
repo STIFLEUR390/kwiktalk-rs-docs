@@ -1,0 +1,79 @@
+---
+title: Contacts et consentement
+description: CRUD des contacts, consentement, import CSV, opt-out et blocage.
+---
+
+![Gestion des contacts, import et recherche](/kwiktalk/clients/03-contacts.png)
+
+Page : `/contacts`
+
+Les contacts sont isolés par workspace. Chaque contact possède un `wa_id` au format `<numéro>@c.us`.
+
+## CRUD
+
+| Action | Où | Détail |
+|---|---|---|
+| Créer | **New contact** | Téléphone obligatoire, nom, email, source et preuve de consentement |
+| Lire | Tableau + recherche | 200 contacts les plus récents ; recherche sur nom, téléphone, email |
+| Modifier | **Edit** dans la colonne Actions | Ouvre le formulaire pré-rempli, puis **Save contact** |
+| Supprimer | **Delete** dans la colonne Actions | Confirmation demandée, suppression définitive |
+| Importer | **Import CSV** | Crée ou met à jour par téléphone |
+| Exporter | **Export CSV** | Exporte tous les contacts du workspace |
+
+## Validation
+
+| Champ | Règle |
+|---|---|
+| `phone` | Obligatoire, 8 à 15 chiffres après normalisation, formats internationaux acceptés |
+| `name` | Optionnel, ≤ 120 caractères |
+| `email` | Optionnel, email valide, ≤ 255 caractères |
+| `consent_source` | Optionnel, ≤ 120 caractères (site, formulaire, import…) |
+| `consent_proof` | Optionnel, ≤ 2 000 caractères (URL, capture, ID…) |
+| `consent` | Case à cocher ; enregistre la date de consentement |
+
+Le téléphone est normalisé : `+237 6 92 79 87 76` devient `237692798776` puis `237692798776@c.us`. Un doublon de téléphone dans le même workspace met à jour le contact existant.
+
+## Consentement, opt-out et blocage
+
+- **Consent recorded** : la date de consentement est posée si la case est cochée.
+- **Opt-out** : le contact ne doit plus recevoir de campagnes.
+- **Block** : blocage plus strict ; l'application refuse les envois.
+
+Les deux boutons sont des interrupteurs : cliquer à nouveau annule l'état.
+
+> Une campagne ne doit cibler que des contacts avec consentement. L'application applique l'opt-out et le blocage, mais la conformité (preuve, durée, registre) reste à votre charge.
+
+## Import CSV
+
+Colonnes reconnues :
+
+```csv
+phone,name,email,consent_source,consent_proof
+237692798776,Aplix,ops@example.com,site,https://example.com/consent
+```
+
+- La première ligne peut être un en-tête ou directement des données.
+- Sans en-tête, l'ordre est : téléphone, nom, email, source, preuve.
+- Les numéros invalides sont ignorés et comptés dans « skipped ».
+- Les téléphones existants sont mis à jour sans écraser les champs déjà remplis.
+- Le quota de contacts du plan est vérifié avant l'import.
+
+Le résultat affiche : créés, mis à jour, ignorés.
+
+## Export CSV
+
+`/contacts/export` produit un fichier avec :
+
+`phone,name,email,consent_source,consent_at,opted_out,blocked`
+
+## Suppression et conservation
+
+La suppression est immédiate et irréversible côté KwikTalk. Elle supprime aussi, par cascade, les liens de groupe, les conversations et messages liés, les valeurs de champs personnalisés et les lignes de destinataires de campagne. Exporter le contact avant suppression si l'historique doit être conservé.
+
+## Bonnes pratiques
+
+1. Importer une preuve de consentement pour chaque contact.
+2. Tester un petit lot avant une campagne.
+3. Traiter immédiatement les demandes d'opt-out.
+4. Ne jamais importer un annuaire acheté ou scrapé.
+5. Surveiller le quota de contacts dans `/billing`.

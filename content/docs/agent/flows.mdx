@@ -1,0 +1,68 @@
+---
+title: Flows
+description: Scénarios multi-étapes sur canvas et exécution durable.
+---
+
+![Flow Builder](/kwiktalk/clients/09-flows.png)
+
+Page : `/flows` — plan Growth (ou flag admin)
+
+Le Flow Builder permet de construire des scénarios multi-étapes sur un canvas. Les exécutions sont persistées et les délais reprennent via la queue `default`.
+
+## CRUD
+
+| Action | Où | Détail |
+|---|---|---|
+| Créer | **New flow name** + **Create** | Crée un flow vide avec un nœud `End` |
+| Lire | Sélecteur **Flow** | Liste des flows du workspace |
+| Modifier | Canvas + panneau droit | Ajouter/supprimer des nœuds, éditer leurs données |
+| Enregistrer | **Save flow** | Enregistre le nom, la priorité, l'état actif et le graphe |
+| Activer / désactiver | Case **Active** | Un flow inactif ne se déclenche pas |
+| Supprimer | **Delete** | Suppression du flow et de son graphe |
+
+## Paramètres du flow
+
+| Paramètre | Détail |
+|---|---|
+| Nom | Libellé du flow |
+| Priorité | Nombre ; les flows sont évalués par priorité |
+| Actif | Déclenchement autorisé ou non |
+
+## Nœuds disponibles
+
+| Nœud | Rôle |
+|---|---|
+| **Message** | Envoie un texte |
+| **Media** | Envoie une image, vidéo ou document avec légende |
+| **Tag** | Ajoute un tag au contact (groupe de contacts) |
+| **Condition** | Compare une variable et oriente le parcours |
+| **Collect** | Pose une question et enregistre la réponse dans une variable |
+| **Options** | Propose des choix numérotés |
+| **Delay** | Attend une durée puis reprend via la queue |
+| **Hand off** | Passe la conversation à un humain (`pending`) |
+| **AI agent** | Appelle l'agent IA activé (RAG, vision, outils) |
+| **End** | Termine le flow |
+
+## Construire un flow
+
+1. Créer ou sélectionner un flow.
+2. Ajouter des nœuds avec la barre d'outils.
+3. Relier les nœuds.
+4. Cliquer sur un nœud pour éditer son contenu à droite.
+5. Définir la priorité et cocher **Active**.
+6. Cliquer sur **Save flow**.
+
+## Exécution et journal
+
+- Chaque exécution crée une ligne `chatbot_flow_runs`.
+- Chaque nœud exécuté crée une ligne `chatbot_flow_run_steps`.
+- Les délais sont repris automatiquement par la queue.
+- Un handoff ou une fin clôture l'exécution.
+
+## Bonnes pratiques
+
+1. Toujours terminer par `End` ou `Hand off`.
+2. Éviter les boucles sans condition de sortie.
+3. Tester le flow sur un numéro interne.
+4. Garder des messages courts.
+5. Un flow actif peut intercepter des messages avant le chatbot à règles : vérifier les priorités.

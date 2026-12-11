@@ -1,0 +1,55 @@
+---
+title: Sécurité et 2FA
+description: Authentification, 2FA TOTP, sessions et bonnes pratiques.
+---
+
+![Connexion](/kwiktalk/clients/15-login.png)
+
+![Création de compte](/kwiktalk/clients/15-register.png)
+
+## Authentification
+
+- Email + mot de passe.
+- Email vérifié obligatoire.
+- 2FA TOTP obligatoire pour `owner` et `admin`.
+- Session stockée en base ; cookie `HttpOnly`.
+- Protection CSRF sur les formulaires.
+
+## Activer la 2FA
+
+1. `/two-factor/setup`.
+2. Scanner le secret ou saisir l'URL `otpauth://`.
+3. Entrer un code à 6 chiffres.
+4. Confirmer.
+
+Le secret est chiffré avec la clé d'application avant stockage.
+
+## Connexion avec 2FA
+
+1. Email + mot de passe.
+2. `/two-factor/challenge`.
+3. Code TOTP à 6 chiffres.
+4. Redirection vers la page demandée.
+
+Les tentatives sont limitées (5 par minute par compte et IP).
+
+## Sessions
+
+- Se déconnecter via **Sign out**.
+- En cas de doute, changer le mot de passe et révoquer les sessions.
+- L'impersonation par un super-admin est tracée et affiche un bandeau global ; elle peut être arrêtée à tout moment.
+
+## Données sensibles
+
+- Ne jamais partager une clé API, un secret TOTP ou une session WhatsApp.
+- Les clés API ne sont affichées qu'une fois.
+- Les secrets d'environnement (`.env`) ne doivent pas être commités.
+- Les preuves de consentement peuvent contenir des données personnelles : limiter l'accès.
+
+## Bonnes pratiques
+
+1. Coffre-fort pour les secrets et codes de secours.
+2. 2FA sur tous les comptes owner/admin.
+3. Clés API par intégration, avec expiration.
+4. Vérifier l'audit log après une opération sensible.
+5. Retirer les accès des anciens membres.

@@ -1,0 +1,66 @@
+---
+title: Workspaces et tenants
+description: Plan, flags, suspension et membres d'un tenant.
+---
+
+![Workspaces et flags](/kwiktalk/admin/02-workspaces.png)
+
+Section **Workspaces** de `/admin`
+
+## CRUD et actions
+
+| Action | Où | Détail |
+|---|---|---|
+| Lire | Tableau + recherche | Recherche par nom ou slug |
+| Changer le plan | Sélecteur **Plan** | Applique immédiatement Starter/Solo/Business/Growth |
+| Activer/désactiver un flag | Cases **Flags** | Campagnes, API, Webhooks, Chatbot, Intégrations, Support prioritaire |
+| Suspendre / réactiver | Lien **Suspend/Unsuspend** | Pose ou retire `suspended_at` |
+| Ajouter un membre | **Add to workspace** | Workspace id + email + rôle |
+| Supprimer un workspace | Non disponible | Aucun bouton de suppression ; suspendre à la place |
+
+## Métriques affichées
+
+- workspaces ;
+- utilisateurs ;
+- numéros ;
+- messages ;
+- workspaces suspendus ;
+- profondeur de queue ;
+- jobs échoués ;
+- webhooks en attente ;
+- incidents ouverts ;
+- numéros connectés.
+
+## Flags
+
+Les flags surchargent le plan :
+
+- `campaigns`
+- `api`
+- `webhooks`
+- `chatbot`
+- `integrations`
+- `priority_support`
+
+Un flag `true` active la fonction même sur un plan inférieur ; `false` la désactive même sur un plan supérieur. Seuls les flags autorisés sont acceptés.
+
+## Suspendre un workspace
+
+Suspendre bloque l'usage applicatif du tenant sans supprimer ses données. Utile pour impayé, abus ou incident de sécurité.
+
+1. Cliquer sur **Suspend**.
+2. Vérifier que le client est informé.
+3. Réactiver avec **Unsuspend** après résolution.
+
+Tracer le motif dans l'audit log ou dans un incident.
+
+## Changer de plan
+
+Le changement est immédiat et écrit dans l'audit. Vérifier les quotas et les crédits après.
+
+## Bonnes pratiques
+
+1. Préférer un flag temporaire à un changement de plan pour un test.
+2. Documenter toute suspension.
+3. Vérifier le nombre de membres avant de suspendre.
+4. Ne pas modifier le plan d'un client en cours de campagne sans prévenir.

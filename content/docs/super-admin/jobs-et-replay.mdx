@@ -1,0 +1,51 @@
+---
+title: Jobs échoués et replay
+description: Lire, corriger et rejouer les jobs échoués.
+---
+
+![Jobs échoués](/kwiktalk/admin/07-jobs.png)
+
+Section **Failed jobs** de `/admin`
+
+## Lire les jobs
+
+La liste affiche l'identifiant, la queue et l'erreur. Les métriques **Queue depth** et **Failed jobs** sont en haut de page.
+
+## Rejouer un job
+
+1. Identifier la cause probable dans le message d'erreur.
+2. Corriger la cause (config, données, gateway, crédits…).
+3. Cliquer sur **Replay**.
+4. Le job est réinséré dans `jobs` et retiré de `failed_jobs`.
+5. L'action est auditée (`queue.replay`).
+
+Un worker doit tourner sur la queue concernée :
+
+```bash
+queue:work
+queue:work --queue=campaigns
+```
+
+## Précautions
+
+- Rejouer un job non idempotent peut dupliquer un envoi.
+- Vérifier que la cause est corrigée avant de rejouer.
+- Un job de campagne peut consommer des crédits.
+- Ne pas rejouer en masse sans analyser.
+
+## Diagnostic
+
+| Erreur | Piste |
+|---|---|
+| Timeout HTTP | Gateway indisponible ou lente |
+| 401/403 OpenWA | Clé API ou session invalide |
+| Crédits insuffisants | Wallet du workspace |
+| Contact bloqué | Consentement ou opt-out |
+| Sérialisation | Payload incompatible après déploiement |
+
+## Bonnes pratiques
+
+1. Corriger d'abord, rejouer ensuite.
+2. Surveiller la queue après replay.
+3. Documenter un replay en masse.
+4. Préférer un petit lot de test.

@@ -1,0 +1,86 @@
+---
+title: Inbox partagée
+description: Conversations, assignation, notes, réponses rapides et handoff.
+---
+
+![Liste des conversations](/kwiktalk/clients/05-inbox.png)
+
+![Conversation, assignation et réponses rapides](/kwiktalk/clients/05-conversation.png)
+
+Pages : `/inbox` et `/inbox/{id}`
+
+L'inbox centralise les conversations WhatsApp du workspace. Chaque conversation est liée à un contact, un numéro et éventuellement un agent ou une équipe.
+
+## Liste des conversations
+
+Filtres disponibles :
+
+- recherche par nom, téléphone ou email ;
+- statut : `open`, `pending`, `resolved`, `snoozed` ;
+- assignation : tous, non assignés, un agent, une équipe ;
+- non lus ;
+- archivés.
+
+Chaque ligne affiche le contact, l'aperçu du dernier message et le statut.
+
+## Conversation
+
+### Envoyer un message
+
+1. Ouvrir la conversation.
+2. Saisir le texte dans **Write a reply…**.
+3. Cliquer sur **Send**.
+
+L'envoi passe par l'anti-ban : fenêtre horaire, plafonds, quarantaine. Un contact opt-out ou bloqué est refusé avec une erreur explicite. Les réponses manuelles restent autorisées pendant une quarantaine gateway, mais pas pendant une pause du disjoncteur.
+
+Le backend accepte aussi les médias (image, vidéo, document, audio), les localisations, les réactions et les citations via l'API ; l'interface d'inbox privilégie le texte.
+
+### Statut
+
+Changer le statut (`open`, `pending`, `resolved`, `snoozed`) ajoute un événement à la timeline. Un handoff chatbot passe automatiquement en `pending`.
+
+### Assignation
+
+- **Unassigned**
+- **user:{id}** : un membre du workspace
+- **team:{id}** : une équipe du pipeline
+
+L'assignation écrit un événement dans la timeline.
+
+### Notes internes
+
+Le formulaire **Internal note** ajoute une note visible uniquement par l'équipe. Les notes ne sont pas envoyées à WhatsApp.
+
+### Archiver / désarchiver
+
+Le bouton **Archive** bascule `archived_at`. Une conversation archivée reste consultable en activant le filtre **Archived**.
+
+### Snooze
+
+Met la conversation en statut `snoozed` pour 1 à 168 heures. Elle réapparaît à l'échéance.
+
+### Réponses rapides
+
+- Créer : **Shortcut** (ex. `pricing`) + texte avec variables `{{name}}`, `{{phone}}`, `{{agent}}`.
+- Utiliser : bouton de la réponse rapide dans la conversation.
+- Supprimer : **✕** à côté de la réponse rapide.
+
+Les raccourcis sont uniques par workspace. Le texte est inséré dans le champ de réponse, puis envoyé.
+
+### Timeline
+
+La timeline regroupe messages entrants/sortants, changements de statut, assignations, notes et événements système.
+
+## Rôles
+
+- `agent` : lire, répondre, assigner, noter, archiver.
+- `viewer` : lecture seule.
+- `owner` / `admin` : tout, plus la configuration.
+
+## Bonnes pratiques
+
+1. Répondre dans la fenêtre du workspace pour respecter l'anti-ban.
+2. Utiliser les notes pour le contexte interne.
+3. Archiver les conversations traitées.
+4. Snooze plutôt que laisser une conversation ouverte sans suivi.
+5. Vérifier le quota de messages dans `/billing`.

@@ -1,0 +1,56 @@
+---
+title: Pipeline et champs personnalisés
+description: Étapes, équipes et champs personnalisés des conversations.
+---
+
+![Pipeline et champs personnalisés](/kwiktalk/clients/11-pipeline.png)
+
+Page : `/pipeline`
+
+Le pipeline suit les conversations par étape (Nouveau, Contacté, Qualifié, Gagné, Perdu). Il sert aussi d'audience de campagne par étape.
+
+## Étapes
+
+| Action | Où | Détail |
+|---|---|---|
+| Créer | **New stage** | Nom (obligatoire) + couleur |
+| Lire | Colonnes du pipeline | Conversations par étape |
+| Déplacer une conversation | **Move…** sur la carte | Change `pipeline_stage_id` |
+| Modifier / supprimer | Non disponible dans l'interface | Les étapes sont stables pour l'historique |
+
+## Équipes
+
+| Action | Où | Détail |
+|---|---|---|
+| Créer | **Teams** | Nom d'équipe |
+| Ajouter un membre | **Team member** | Équipe + agent |
+| Supprimer / renommer | Non disponible dans l'interface | Gérer les membres côté admin si besoin |
+
+Les équipes servent à l'assignation des conversations (`team:{id}`).
+
+## Champs personnalisés
+
+| Action | Où | Détail |
+|---|---|---|
+| Créer | **Custom field** | Nom, clé, type |
+| Lire | Liste des champs | Nom + type |
+| Définir une valeur | **Set a custom field value** | Contact + champ + valeur |
+| Modifier / supprimer | Non disponible dans l'interface | La clé et le type sont stables |
+
+Types disponibles : `text`, `number`, `date`, `bool`, `select`, avec options séparées par des virgules pour `select`.
+
+## Parcours type
+
+1. Créer les étapes qui correspondent au processus commercial.
+2. Créer les équipes (Support, Ventes, Comptes).
+3. Ajouter les agents aux équipes.
+4. Créer les champs utiles (budget, taille d'entreprise, source).
+5. Déplacer les conversations au fil des échanges.
+6. Renseigner les champs avant une campagne ciblée par étape.
+
+## Bonnes pratiques
+
+1. Peu d'étapes, claires et stables.
+2. Une étape = une action commerciale.
+3. Utiliser les champs pour segmenter sans polluer les groupes.
+4. Vérifier l'assignation dans l'inbox.

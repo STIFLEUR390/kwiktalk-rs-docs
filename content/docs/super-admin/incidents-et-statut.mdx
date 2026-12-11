@@ -1,0 +1,46 @@
+---
+title: Incidents et page de statut
+description: Ouvrir, suivre et résoudre un incident, page de statut.
+---
+
+![Incidents](/kwiktalk/admin/06-incidents.png)
+
+Section **Incidents** de `/admin` et page publique `/status`
+
+## Ouvrir un incident
+
+1. Renseigner un titre clair (≤ 160 caractères).
+2. Décrire ce qui se passe (≤ 4 000 caractères).
+3. Choisir la sévérité : `minor`, `major`, `critical`.
+4. Cliquer sur **Open incident**.
+
+L'incident est public sur `/status` tant qu'il est ouvert.
+
+## Résoudre
+
+Cliquer sur **Resolve** sur la ligne de l'incident. Il disparaît de la liste des incidents ouverts.
+
+## Page de statut
+
+`/status` affiche :
+
+- état de la base ;
+- profondeur de queue et jobs échoués ;
+- numéros connectés ;
+- incidents ouverts.
+
+## Sévérités
+
+| Sévérité | Usage |
+|---|---|
+| `minor` | Dégradation limitée, contournement possible |
+| `major` | Fonction majeure indisponible |
+| `critical` | Panne générale ou perte de données |
+
+## Bonnes pratiques
+
+1. Un incident = un titre et un impact.
+2. Mettre à jour l'incident quand la situation évolue.
+3. Résoudre uniquement quand le service est rétabli.
+4. Ne pas exposer de données personnelles dans le texte public.
+5. Vérifier `/status` après résolution.

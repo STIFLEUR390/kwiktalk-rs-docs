@@ -1,0 +1,77 @@
+---
+title: Chatbot
+description: Règles de réponse automatique et handoff vers un humain.
+---
+
+![Règles chatbot](/kwiktalk/clients/08-chatbot.png)
+
+Page : `/chatbot` — plan Growth (ou flag admin)
+
+Le chatbot répond automatiquement selon des règles. Il s'exécute dans le moteur de flows durable : chaque réponse est journalisée.
+
+## CRUD
+
+| Action | Où | Détail |
+|---|---|---|
+| Créer | **New rule** | Nom, déclencheur, mots-clés, numéro, réponse |
+| Lire | Tableau **Rules** | Trié par priorité puis par id |
+| Activer / désactiver | Bouton de statut | Une règle inactive ne se déclenche plus |
+| Supprimer | Bouton de la ligne | Suppression définitive |
+| Modifier | Non disponible | Supprimer puis recréer la règle |
+
+## Champs
+
+| Champ | Règle |
+|---|---|
+| `name` | Obligatoire, ≤ 120 caractères |
+| `trigger` | `keyword`, `new_contact`, `out_of_hours`, `always` |
+| `match_mode` | `contains` ou `exact` (mots-clés) |
+| `keywords` | ≤ 500 caractères, séparés par des virgules |
+| `response` | Obligatoire, ≤ 2 000 caractères |
+| `whatsapp_number_id` | Tous les numéros ou un numéro précis |
+| `handoff` | Passe la conversation en `pending` après la réponse |
+| `priority` | Entier ; plus petit = exécuté d'abord |
+| `cooldown_minutes` | Délai minimum entre deux déclenchements |
+| `daily_cap` | Plafond par conversation et par jour (`0` = illimité) |
+
+## Déclencheurs
+
+| Déclencheur | Quand |
+|---|---|
+| `keyword` | Le message contient (ou égale) un mot-clé |
+| `new_contact` | Premier message d'un contact |
+| `out_of_hours` | Hors de la fenêtre `08:00–20:00` du workspace |
+| `always` | Chaque message entrant |
+
+## Priorité et limites
+
+- Les règles sont évaluées par priorité croissante.
+- Une règle en cooldown ou au plafond journalier est ignorée.
+- Une règle peut être limitée à un numéro.
+- Le handoff écrit un événement et change le statut de la conversation.
+
+## Exécution
+
+Les réponses sont mises en file sur la queue `default`. Un worker doit tourner :
+
+```bash
+queue:work
+```
+
+Les déclenchements et erreurs sont visibles dans la table `chatbot_rule_runs` (journal interne).
+
+## Exemple
+
+| Nom | Déclencheur | Mots-clés | Réponse |
+|---|---|---|---|
+| Tarifs | keyword | prix, tarif, combien | « Nos tarifs sont ici : https://exemple.com/pricing » |
+| Accueil | new_contact | — | « Bonjour ! Comment pouvons-nous vous aider ? » |
+| Fermé | out_of_hours | — | « Nous sommes fermés. Nous répondons demain à 8h. » |
+
+## Bonnes pratiques
+
+1. Une règle = un objectif.
+2. Toujours proposer une sortie vers un humain.
+3. Tester avec un numéro interne.
+4. Surveiller les cooldowns pour éviter les boucles.
+5. Vérifier le plan Growth ou demander un flag à l'admin.
