@@ -1,4 +1,4 @@
-import { createOpenRouter } from '@openrouter/ai-sdk-provider';
+import { createOpenAICompatible } from '@ai-sdk/openai-compatible';
 import {
   convertToModelMessages,
   createUIMessageStreamResponse,
@@ -73,8 +73,10 @@ async function chunkedAll<O>(promises: Promise<O>[]): Promise<O[]> {
   return out;
 }
 
-const openrouter = createOpenRouter({
-  apiKey: process.env.OPENROUTER_API_KEY,
+const provider = createOpenAICompatible({
+  name: 'kwiktalk',
+  baseURL: process.env.BASE_URL ?? 'http://127.0.0.1:31415/v1',
+  apiKey: process.env.API_KEY,
 });
 
 /** System prompt, you can update it to provide more specific information */
@@ -90,7 +92,7 @@ export async function POST(req: Request, ctx: RouteContext<"/api/chat">) {
   const reqJson = await req.json();
 
   const result = streamText({
-    model: openrouter.chat(process.env.OPENROUTER_MODEL ?? 'anthropic/claude-sonnet-5.5'),
+    model: provider.chatModel(process.env.MODEL ?? 'auto:fast'),
     stopWhen: stepCountIs(5),
     tools: {
       search: createSearchTool(await isAdmin()),

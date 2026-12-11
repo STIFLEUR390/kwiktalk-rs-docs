@@ -11,11 +11,11 @@
     "format": "biome format --write"
   },
   "dependencies": {
+    "@ai-sdk/openai-compatible": "^3.0.104",
     "@ai-sdk/react": "^4.0.0",
     "@base-ui/react": "^1.9.0",
     "@fuma-translate/react": "^1.0.2",
     "@fumadocs/language": "^0.2.22",
-    "@openrouter/ai-sdk-provider": "^3.1.0",
     "@pierre/highlights": "^0.6.0",
     "ai": "^7.0.0",
     "class-variance-authority": "^0.7.1",

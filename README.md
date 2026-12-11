@@ -52,6 +52,20 @@ DOCS_AUTH_SECRET=openssl rand -hex 32
 
 The session cookie is an HMAC of the admin email (`lib/auth-token.ts`), `httpOnly`, 8 hours.
 
+## AI chat
+
+`/api/chat` talks to any OpenAI-compatible endpoint (OpenRouter, Ollama, freellmapi…) through
+`@ai-sdk/openai-compatible`. Configure it with environment variables (see `.env.example`):
+
+```bash
+BASE_URL=http://127.0.0.1:31415/v1
+API_KEY=...
+MODEL=auto      # or auto:fast, or an explicit model id
+```
+
+The default base URL points at the local freellmapi instance; `MODEL=auto` picks a capable model
+(`auto:fast` is quicker but tends to keep searching instead of answering).
+
 ## Learn More
 
 To learn more about Next.js and Fumadocs, take a look at the following
